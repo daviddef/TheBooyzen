@@ -1,0 +1,7 @@
+# Record pages kept as they are read, for /snapshots/ (the pictures already in the gallery are listed in tools/snapshot_rows.py).
+#
+# Fields: id|entry|page|title|film|where|view|says|slugs|captured|note
+#
+# To add a find: put the crop in site/public/snaps/ (or give a path under site/public/, with a "/"), add one row here
+# (never for a record that names a living person), then, from the archive's folder, build and commit the JSON:
+#   python3 tools/snapshot_rows.py && python3 site/node_modules/@daviddef/archive-kit/kit/tools/snapshots.py --root .
