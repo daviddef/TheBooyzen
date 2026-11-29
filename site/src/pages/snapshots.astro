@@ -1,0 +1,17 @@
+---
+/* The record pages behind the readings, drawn by the kit from src/data/snapshots.json. The rows come from
+   sources/snapshots.psv (added by hand as pages are read) and from tools/snapshot_rows.py, which picks the record
+   pictures out of the gallery and says what it leaves out and why. */
+import Base from "../layouts/Base.astro";
+import Snapshots from "@daviddef/archive-kit/components/Snapshots.astro";
+import { u } from "../lib/url.js";
+import S from "../data/snapshots.json";
+---
+<Base title="The Pages Themselves"
+  eyebrow={`${S.count} finds · ${S.images} images`}
+  dek="Registers, certificates, estate papers, a will, an estate index, burial books and one headstone, each with what this archive reads on it.">
+  <Snapshots rows={S.rows} u={u}
+    credit="The originals stay with their keepers, among them, as this archive records, the Western Cape Archives, the National Archives Repository in Pretoria, The National Archives at Kew, the London Metropolitan Archives and the General Register Office. Several were read as filmed images on FamilySearch and FindMyPast."
+    note="These are pictures the site already showed. The closer details of a record stay on the documents page, with the argument that goes with them."
+    links={[["/documents/", "The documents, read in full"], ["/gallery/", "Every plate"], ["/sources/", "Sources"], ["/searched/", "What has been read"]]} />
+</Base>

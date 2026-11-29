@@ -1,0 +1,7 @@
+{
+ "imageDir": "snaps",
+ "people": [
+  {"file": "private/snapshots-people.json", "route": "/people/{slug}/"}
+ ],
+ "extra": ["sources/snapshots.records.json"]
+}

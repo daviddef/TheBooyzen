@@ -96,12 +96,15 @@ GENERATED = {
     "correction-place-flags.json",  # tools/build_correction_places.py (the kit's placeflags.py) over era-snapshot.json: a flag file name and an Atlas regime label per place and year, no person
     "ribbon-flags.json",       # tools/ribbonflags.py (the kit's generator), from story.json, family-lines.json, era-snapshot.json and the two flag tables: place names, Atlas labels and years of the dead, no living name
     "sources-state.json",      # tools/checkexternal.py, link status
+    "snapshots.json",          # the kit's snapshots.py, from sources/snapshots.psv and sources/snapshots.records.json (both read by this gate: EXTRA_INCLUDE)
 }
 
 # Prose typed outside src/pages and notes/*.md: components and layouts, the letters the archive writes to record
 # offices, and the hand-kept tables.
 EXTRA_INCLUDE = ["site/src/components/**/*.astro", "site/src/layouts/**/*.astro", "requests/**/*.md",
-                 "data/*.tsv", "harvest/*.tsv"]
+                 "data/*.tsv", "harvest/*.tsv",
+                 # the words under each picture on /snapshots/: the hand-added rows, and the rows tools/snapshot_rows.py types
+                 "sources/snapshots.psv", "sources/snapshots.records.json"]
 
 
 def load_module(path, name):
