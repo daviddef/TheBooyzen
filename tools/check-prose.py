@@ -67,6 +67,7 @@ HAND_EDITED = {
     "retired.json",            # withdrawn readings
     "searched.json",           # the searches run
     "searched-map.json",       # which source each set in searched.json was run against; a person states it, tools/searched_flat.py reads it
+    "source-links.json",       # where a title or a volume the pages name can be followed; typed, read by the kit's sourcelink.py
     "sources.json",            # the source register (lifted off sources.astro once, edited by hand since)
     "timeline.json",           # the dated events
     "trees.json",              # the trees page
