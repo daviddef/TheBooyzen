@@ -11,7 +11,7 @@ import Households from "@daviddef/archive-kit/components/Households.astro";
 const viaLabel = { line: "the direct line", doc: "a record read here", inf: "inferred", tree: "the family tree" };
 const rows = families.map(f => {
   const h = resolve(f.h), w = resolve(f.w);
-  return { f, h, w, kids: f.kids.map(k => ({ ...resolve(k.n), via: k.via })) };
+  return { f, h, w, kids: f.kids.map(k => ({ ...resolve(k.n), via: k.via, mum: k.mum })) };
 });
 const withKids = rows.filter(r => r.kids.length > 0);
 const childCount = rows.reduce((n, r) => n + r.kids.length, 0);
@@ -27,7 +27,7 @@ const shared = rows.map(({ f, h, w, kids }) => ({
          f.warn ? `<span class="note" style="display:block;margin-top:8px">${f.warn}</span>` : ""]
         .filter(Boolean).join(" "),
   children: kids.map((k) => ({
-    name: k.n, href: "/people/" + k.slug + "/", dates: dates(k) || "", via: viaLabel[k.via],
+    name: k.n, href: "/people/" + k.slug + "/", dates: dates(k) || "", via: viaLabel[k.via] + (k.mum ? `; mother ${viaLabel[k.mum]}` : ""),
   })),
 }));
 ---

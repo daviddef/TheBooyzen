@@ -120,12 +120,6 @@
        "via": "doc"
       },
       {
-       "n": "Hendrik Stefanus Booijsen",
-       "via": "doc",
-       "b": "c. 1828",
-       "d": "11 May 1908"
-      },
-      {
        "n": "Anna Maria Booijsen",
        "via": "doc"
       }
@@ -273,12 +267,6 @@
         "via": "doc"
        },
        {
-        "n": "Hendrik Stefanus Booijsen",
-        "via": "doc",
-        "b": "c. 1828",
-        "d": "11 May 1908"
-       },
-       {
         "n": "Anna Maria Booijsen",
         "via": "doc"
        }
@@ -413,7 +401,7 @@
       {
        "n": "Mary Elizabeth Kolbe",
        "via": "doc",
-       "d": "bef. 1867",
+       "d": "bef. 23 Oct 1863",
        "kids": [
         {
          "n": "Augustus Kolbe Enslin",
@@ -445,11 +433,19 @@
       {
        "n": "Frederik Fortunatus Kolbe",
        "via": "doc",
-       "b": "1839"
+       "b": "1839",
+       "d": "23 Nov 1929"
+      },
+      {
+       "n": "Johan Casimir Kolbe",
+       "via": "doc",
+       "b": "1844 or 1845 — three sources give three years",
+       "d": "11 Mar 1906"
       },
       {
        "n": "Peter Benjamin Kolbe",
-       "via": "doc"
+       "via": "tree",
+       "b": "1840"
       }
      ]
     },
@@ -526,6 +522,7 @@
      {
       "n": "Hendrik Nicholaas Barry",
       "via": "doc",
+      "b": "1857 — from Pama",
       "kids": [
        {
         "n": "Margarietha Wilhelmina Elizabeth Barry",
@@ -564,6 +561,7 @@
      {
       "n": "Richard Peter Barry",
       "via": "doc",
+      "b": "1866 — from Pama",
       "kids": [
        {
         "n": "Richard Pieter Kolbe Barry",
@@ -795,6 +793,7 @@
       {
        "n": "Richard Peter Barry",
        "via": "doc",
+       "b": "1866 — from Pama",
        "kids": [
         {
          "n": "Richard Pieter Kolbe Barry",
@@ -945,18 +944,6 @@
     "via": "doc",
     "b": "10 Jan 1934",
     "d": "2003"
-   },
-   {
-    "n": "Gertrude Elizabeth Booyzen",
-    "via": "doc",
-    "b": "11 May 1946",
-    "d": "15 May 1946"
-   },
-   {
-    "n": "Gertrude Booyzen",
-    "via": "doc",
-    "b": "11 May 1947",
-    "d": "11 May 1947"
    }
   ]
  }

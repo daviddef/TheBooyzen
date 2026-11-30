@@ -391,7 +391,7 @@ export const people = [
 
 {n:"Anna J. Mary Booyzen", b:"1914", d:"buried 23 Jan 1914, Brixton — D.R. section, grave 2472", l:"Booyzen", s:"doc",
  r:"SIX MONTHS OLD — not “0 days”, which is what the index says and what this archive printed for an afternoon. The register keeps Years, Months and Days in three columns and the 6 sits in Months. Hers was a BOUGHT grave, marked Private. The earliest Booyzen burial this archive has found at Brixton, and the beginning of a family plot that would take four more over the next twenty years.",
- p:[["The cemeteries, swept","/documents/#the-cemeteries"]]},{n:"Gertruida Alexandra Booyzen", b:"—", d:"—", l:"Booyzen", s:"doc", r:"Daughter of Willem Hermanus and Kathleen Barry.", p:[["The Documents","/documents/"]]},
+ p:[["The cemeteries, swept","/documents/#the-cemeteries"]]},{n:"Gertruida Alexandra Booyzen", b:"—", d:"—", l:"Booyzen", s:"lore", r:"Daughter of Willem Hermanus and Kathleen Barry, on the family tree only: no record of such a daughter has been read here. Her forenames are exactly those of George Downing Mountjoy Booyzen's second wife, born Kinnear, whom his 1947 death notice calls Gertruida Alexandra Booyzen. She may be that wife, filed as her husband's sister. That is not settled, so the two are kept apart.", p:[["The Documents","/documents/#georges-death-notice-1947"]]},
 {n:"Catharina Maria Sophia Booysen", v:"Catherine Mary Sophia Daschner", b:"22 Apr 1891", d:"1946 — West Park, grave 51, beside her husband", l:"Booyzen", s:"doc",
  r:"Baptised at Barkly Oost 24 May 1891, entry 120, named for her mother entire, and fourteen when her father died at Indwe. She married Joseph Heinrich Daschner AT INDWE — the same village — and his 1942 death notice names her “born Booyzen”, with a z, in a Johannesburg typist’s hands. Eleven children, five of them carrying Booyzen and Barry forenames. She died in the Transvaal in 1946 — estate TAB MHG 3734/46, found only when this archive finally searched outside the Cape, and still to be read.",
  p:[["The Documents","/documents/"],["The Women","/women/"],["The Name","/name/"],["What Was Searched","/searched/"]]},
@@ -1119,6 +1119,8 @@ export const people = [
 {n:"Tersia Booyzen", b:"living", d:"—", l:"Booyzen", s:"lore", r:"", p:[]},
 {n:"Cheryl Anne Lerena", b:"living", d:"—", l:"Lerena", s:"lore", r:"", p:[], w:"Johannesburg, South Africa"},
 {n:"David Defranceski", b:"living", d:"—", l:"Lerena", s:"lore", r:"", p:[], w:"Johannesburg, South Africa"},
+// Added 30 Nov 2026 at the END on purpose: a person's id on the tree is their position here, so a row added higher up renumbers everybody after it.
+{n:"Gertruida Alexandra Kinnear", v:"Gertruida Alexandra Booyzen (1947)", b:"—", d:"—", l:"Booyzen", s:"doc", r:"Second wife of George Downing Mountjoy Booyzen: his 1947 death notice names her as the surviving spouse, born Kinnear. The two infants of 1946 and 1947 are placed with her by their dates; neither death registration names a mother.", p:[["The Women","/women/"],["The Documents","/documents/#georges-death-notice-1947"]]},
 ];
 
 export const lines = ["Booyzen","Mountjoy","Barry","Kolbe","Downing","Pretorius","Daschner","Schoeman","Olivier","Lerena","McCabe"];

@@ -134,7 +134,7 @@ const relRow = (o, via, extra = {}) => {
 const relationsOf = (self, lv) => {
   const t = treeFor(self);
   return { t, relations: {
-    parents: t.parents.map((o) => relRow(o, t.parentVia)),
+    parents: t.parents.map((o, i) => relRow(o, t.parentVias[i])),
     spouses: t.unions.filter((un) => un.spouse).map((un) => relRow(un.spouse, un.f.via, { mar: "married" })),
     children: t.unions.flatMap((un) => un.kids.map((k) => relRow(k, k.via))),
     siblings: t.siblings.map((o) => relRow(o, o.via)),
@@ -157,7 +157,7 @@ if (!LV) {
 /* what the notes under the chart say (kept from this archive's old chart): how much of what is drawn is a record read, inferred, or the tree */
 const chartNotes = (t) => {
   const vias = [];
-  if (t.origin) { for (const _ of t.parents) vias.push(t.origin.f.via); vias.push(t.origin.via); }
+  if (t.origin) { vias.push(...t.parentVias); vias.push(t.origin.via); }
   for (const s of t.siblings) vias.push(s.via);
   for (const un of t.unions) { if (un.spouse) vias.push(un.f.via); for (const k of un.kids) vias.push(k.via); }
   const prov = { n: vias.length, doc: vias.filter((v) => v === "doc" || v === "line").length, tree: vias.filter((v) => v === "tree").length, inf: vias.filter((v) => v === "inf").length };
@@ -226,7 +226,7 @@ if (!LV) {
   const selfId = idOf(selves[0]);
   const t0 = mainK.t;
   const viaOf = {};
-  for (const o of t0.parents) viaOf[idOf(o)] = t0.parentVia;
+  t0.parents.forEach((o, i) => { viaOf[idOf(o)] = t0.parentVias[i]; });
   for (const o of t0.siblings) viaOf[idOf(o)] = o.via;
   for (const un of t0.unions) for (const k of un.kids) viaOf[idOf(k)] = k.via;
   const mark = (n, linked) => {

@@ -214,10 +214,10 @@ function connectionsOf(fx) {
     if (!xo || !xo.slug || !DM.has(xo.slug)) continue;
     const t = KIN.treeFor(x.p);
     if (t.origin) {
-      for (const p of t.parents) {
+      for (const [i, p] of t.parents.entries()) {
         const r = rowOfResolved(p);
         /* no note: the household's own note is about the parents' marriage, not about this child's place in it */
-        if (party(r, x)) push(x, xo, r, childWord(x), childGrade(t.origin.via, r, x), "");
+        if (party(r, x)) push(x, xo, r, childWord(x), childGrade(t.parentVias[i], r, x), "");
       }
     }
     for (const un of t.unions) {
