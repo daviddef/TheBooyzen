@@ -1,0 +1,13 @@
+{
+  "waypoints": [
+    "site/src/data/searched.json"
+  ],
+  "patterns": [
+    {
+      "re": "(?:The )?Evangelical Magazine and Missionary Chronicle,\\s+1833",
+      "url": "https://archive.org/details/evangelicalmagaz0011unse",
+      "grade": "record",
+      "title": "The Evangelical Magazine, 1833, at the Internet Archive"
+    }
+  ]
+}
