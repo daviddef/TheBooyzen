@@ -1,10 +1,10 @@
 {
- "individuals": 372,
+ "individuals": 373,
  "kept": 296,
- "living": 33,
+ "living": 34,
  "living_policy": "omit",
  "undated_dropped": 33,
- "birth_year_estimated": 110,
+ "birth_year_estimated": 111,
  "death_year_estimated": 198,
  "placed_from_relative": 214,
  "dropped_unplaced": 37,
@@ -53,16 +53,16 @@
  "focus": "P52",
  "not_drawn_listed": {
   "with_a_recorded_death": 31,
-  "no_death_recorded": 46
+  "no_death_recorded": 47
  },
  "adapter": {
-  "people_in_archive": 375,
+  "people_in_archive": 376,
   "living_withheld": 3,
   "held_out": 0,
   "birth_year_qualified_by_the_archive": 35,
   "death_year_qualified_by_the_archive": 16,
   "drawn_at_a_relatives_birth_place": 214,
-  "second_parentage_not_drawn": 1,
+  "second_parentage_not_drawn": 0,
   "sex_unknown_drawn": 171,
   "sex_by_source_drawn": {
    "household": 97,

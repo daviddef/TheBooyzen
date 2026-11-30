@@ -51,6 +51,10 @@ export function dates(p) {
   return "";
 }
 
+/* How ONE parent's link to a child is known: the child's own `via` (never the household's, which is how the MARRIAGE is
+   known), and for the mother the child's `mum` where only her link is weaker (data/kin.js). */
+export const linkVia = (kid, mother) => (mother && kid.mum) || kid.via;
+
 /* Every household this person appears in, in each of the three roles. */
 export function householdsFor(person) {
   const out = { asChild: [], asParent: [] };
@@ -58,7 +62,7 @@ export function householdsFor(person) {
     const h = resolve(f.h), w = resolve(f.w);
     if (same(h, person) || same(w, person)) out.asParent.push({ f, h, w });
     for (const k of f.kids) {
-      if (same(resolve(k.n), person)) { out.asChild.push({ f, h, w, via: k.via }); break; }
+      if (same(resolve(k.n), person)) { out.asChild.push({ f, h, w, via: k.via, kid: k }); break; }
     }
   }
   return out;
@@ -72,12 +76,14 @@ export function treeFor(person) {
         .filter(x => !same(x, person))
     : [];
   const unions = asParent.map(({ f, h, w }) => {
-    const spouse = same(h, person) ? w : h;
-    return { f, spouse, kids: f.kids.map(k => ({ ...resolve(k.n), via: k.via })) };
+    const mother = same(w, person), spouse = same(h, person) ? w : h;
+    /* a child's mark on a parent's chart is how the link to THAT parent is known */
+    return { f, spouse, kids: f.kids.map(k => ({ ...resolve(k.n), via: linkVia(k, mother) })) };
   });
+  const pair = origin ? [[origin.h, linkVia(origin.kid, false)], [origin.w, linkVia(origin.kid, true)]].filter(([p]) => p) : [];
   return {
-    parents: origin ? [origin.h, origin.w].filter(Boolean) : [],
-    parentVia: origin ? origin.f.via : null,
+    parents: pair.map(([p]) => p),
+    parentVias: pair.map(([, v]) => v),
     origin,
     siblings,
     unions,
@@ -87,7 +93,7 @@ export function treeFor(person) {
 /* How much of what is drawn rests on a record, and how much on the tree. */
 export function provenance(t) {
   const vias = [];
-  if (t.origin) { for (const p of t.parents) vias.push(t.origin.f.via); vias.push(t.origin.via); }
+  if (t.origin) { vias.push(...t.parentVias); vias.push(t.origin.via); }
   for (const s of t.siblings) vias.push(s.via);
   for (const un of t.unions) {
     if (un.spouse) vias.push(un.f.via);

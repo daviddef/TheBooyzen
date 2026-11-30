@@ -3,5 +3,6 @@
  "author": ["david-defranceski"],
  "author_why": "The person this archive was built for. Named on the home page with his own places by his own choice (the stated exception, rule 9), and an adult, so the possible-minor test (no birth year and a living parent) must not hold him out. He is shown on his own person page like any living person: name, relationships and town and country.",
  "heldOut": [],
- "heldOut_why": "People promised privacy by id. None in this archive. A slug listed here must be absent from people.js, kin.js, every data file and every built page; tools/checkliving2.py fails the build if it is not."
+ "heldOut_why": "People promised privacy by id. None in this archive. A slug listed here must be absent from people.js, kin.js, every data file and every built page; tools/checkliving2.py fails the build if it is not.",
+ "_decided_30_nov_2026": "David's answers to the questions the 30 November 2026 audit put to him, written here so a later review finds them before raising them again. (1) The two person pages the audit questioned (its first question): both women have died, on the family's word, and the pages stay as they are. (2) DNA: the living tester agrees to her results being shown as long as neither her name nor her date of birth appears alongside them. David had this passed to the other archive that shows those results. (3) The five people born 1927 to 1935 with no death on file stay as they are under the eighty-year rule."
 }

@@ -79,7 +79,7 @@ const warns = living ? [] : [
           gen: person.g ? `generation ${person.g} \u2014 see the spine \u2192` : "",
           genHref: person.g ? u("/direct-line/") : "",
           note: person.g ? "" : person.l }}
-  parents={t.parents.map((p) => row(p, t.parentVia, p.slug))}
+  parents={t.parents.map((p, i) => row(p, t.parentVias[i], p.slug))}
   spouses={t.unions.filter((un) => un.spouse)
                    .map((un) => row(un.spouse, un.f.via, un.spouse.slug))}
   childGroups={t.unions.filter((un) => un.kids.length > 0).map((un) => ({

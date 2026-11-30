@@ -681,6 +681,48 @@
    "**IT IS A BIOGRAPHICAL ENTRY, AND IT NAMES HIS PARENTS.** Row 173 met the name in a user tree, found the same string in the *Dictionary of South African Biography*'s index, and wrote that it was **probably a misreading** — reasonable caution about an index line nobody had opened. **The entry is at Volume V, page 419**: born and died at **Wakkerstroom**, 27 September 1919 and 18 June 1969, an agricultural extension officer, **the son of Frederick Fortunatus Kolbe and his wife Anna Margaretha Catharina Moolman**. The dates match the tree to the day and the dictionary adds the two names the tree did not have. **THE CAUTION WAS RIGHT AND THE GUESS INSIDE IT WAS WRONG**, and the difference is that the index was treated as a thing to explain away rather than a thing to open. **Still nothing is joined**: a published entry about a man at this archive's Kolbe place is a lead, not a descent.",
    "reading",
    "/searched/"
+  ],
+  [
+   "30 Nov 2026",
+   "Anna Johanna Maria Pretorius, mother of eight children, the last two the infants who died in May 1946 and May 1947, each link marked a record read here",
+   "**She died on 26 February 1944 and had six.** The two infants are George Downing Mountjoy Booyzen's, as both death registrations say; neither names the mother. They are now drawn under his second marriage, with the link to Gertruida Alexandra Kinnear marked **inferred**. The story and direct-line pages had said she was dead; the household table and the pages drawn from it had not been corrected.",
+   "tree",
+   "/households/"
+  ],
+  [
+   "30 Nov 2026",
+   "Gertruida Alexandra Booyzen, daughter of Willem Hermanus and Kathleen Barry, marked Documented",
+   "**No record of such a daughter has been read here.** She is on the family tree only, and is now graded so. Her forenames are exactly those of George Downing Mountjoy Booyzen's second wife, born Kinnear, who until today had no page; the tree may have filed his wife as his sister. That is not settled.",
+   "tree",
+   "/women/"
+  ],
+  [
+   "30 Nov 2026",
+   "Hendrik Stefanus Booijsen's page and tree gave his mother as Anna Maria van der Merwe, a record read here",
+   "**His own death notice names Elizabetha van der Merwe**, and Anna Maria died before he was born. He was listed under both marriages and the pages drew the first. He is now under the second only.",
+   "process",
+   "/documents/#hendrik-1908"
+  ],
+  [
+   "30 Nov 2026",
+   "A parent shown on a person's page as a record read here wherever the parents' marriage was documented",
+   "**The grade of a marriage is not the grade of a parent.** Each parent link now takes the grade of the child's own entry. Anna Maria van der Merwe as the mother of the 1812 man, and of four others on the 1876 notice, reads **inferred**: that notice names no mother, and this archive had already written that the 1812 link was not proved. Links that rest on the family tree now say so.",
+   "reasoning",
+   "/tree/"
+  ],
+  [
+   "30 Nov 2026",
+   "The second daughter born on 11 May may be a duplicated record rather than a second child; it needs checking either way",
+   "**It was checked, and there were two children**: two death registrations a year apart, two hospitals, two cemeteries. The page about the women still printed the old doubt.",
+   "process",
+   "/documents/"
+  ],
+  [
+   "30 Nov 2026",
+   "“Both testers are living”, at the head of the DNA page",
+   "**One tester is living and the other has died**, as the family confirms. Neither tester is named.",
+   "process",
+   "/dna/"
   ]
  ]
 }

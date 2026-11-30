@@ -157,7 +157,7 @@ def build_model():
         h, w = lf.resolve(f.get("h"), people), lf.resolve(f.get("w"), people)
         if h is not None: sex[h] = "M"
         if w is not None: sex[w] = "F"
-        hh.append((h, w, [(lf.resolve(k["n"], people), k.get("via")) for k in f.get("kids", [])], f.get("via")))
+        hh.append((h, w, [(lf.resolve(k["n"], people), (k.get("via"), k.get("mum") or k.get("via"))) for k in f.get("kids", [])], f.get("via")))
     marr = []
     sexsrc = {i: "household" for i in sex}
     for r in jl(os.path.join(DATA, "marriages.json"))["rows"]:
@@ -190,7 +190,7 @@ def write_ged(path):
             if ki in fam_of:
                 if fam_of[ki] != fr["id"]: second_parentage += 1   # a person already has a first household as a child (the one their page draws): the second is not drawn
                 continue
-            fam_of[ki] = fr["id"]; fr["kids"].append(ki); childgrade[ki] = VIA_GRADE.get(kvia, 0)
+            fam_of[ki] = fr["id"]; fr["kids"].append(ki); childgrade[ki] = tuple(VIA_GRADE.get(v, 0) for v in kvia)   # (the father's link, the mother's link)
     for h, w in marr:
         if h in omitted or w in omitted: continue
         fam(h, w)
@@ -319,8 +319,8 @@ def build(a):
         if not own: p["bpe"] = True; relpl += 1
         g = M["childgrade"].get(i)
         if g is not None:
-            if p.get("father"): p["fg"] = g
-            if p.get("mother"): p["mg"] = g
+            if p.get("father"): p["fg"] = g[0]
+            if p.get("mother"): p["mg"] = g[1]
     conflicts = drop_conflicts(t, tree, people, byid)
     keep_death_place(t, people, fields, byid)
     rep_path = os.path.splitext(tree)[0] + ".report.json"; rep = jl(rep_path)

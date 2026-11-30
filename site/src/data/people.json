@@ -2232,12 +2232,12 @@
    "b": "—",
    "d": "—",
    "l": "Booyzen",
-   "s": "doc",
-   "r": "Daughter of Willem Hermanus and Kathleen Barry.",
+   "s": "lore",
+   "r": "Daughter of Willem Hermanus and Kathleen Barry, on the family tree only: no record of such a daughter has been read here. Her forenames are exactly those of George Downing Mountjoy Booyzen's second wife, born Kinnear, whom his 1947 death notice calls Gertruida Alexandra Booyzen. She may be that wife, filed as her husband's sister. That is not settled, so the two are kept apart.",
    "p": [
     [
      "The Documents",
-     "/documents/"
+     "/documents/#georges-death-notice-1947"
     ]
    ]
   },
@@ -7166,6 +7166,25 @@
    "r": "",
    "p": [],
    "w": "Johannesburg, South Africa"
+  },
+  {
+   "n": "Gertruida Alexandra Kinnear",
+   "v": "Gertruida Alexandra Booyzen (1947)",
+   "b": "—",
+   "d": "—",
+   "l": "Booyzen",
+   "s": "doc",
+   "r": "Second wife of George Downing Mountjoy Booyzen: his 1947 death notice names her as the surviving spouse, born Kinnear. The two infants of 1946 and 1947 are placed with her by their dates; neither death registration names a mother.",
+   "p": [
+    [
+     "The Women",
+     "/women/"
+    ],
+    [
+     "The Documents",
+     "/documents/#georges-death-notice-1947"
+    ]
+   ]
   }
  ],
  "lines": [

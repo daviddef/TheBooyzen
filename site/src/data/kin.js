@@ -9,6 +9,10 @@
  *   inf   inferred from a record — the record does not say it
  *   tree  from the family tree, unverified
  *
+ * A child's `via` is how its place under BOTH parents is known. Where the father is
+ * stated and the mother is not, the child also carries `mum`: how the MOTHER's link
+ * is known (almost always "inf"). A person is listed as a child in ONE household.
+ *
  * Names must match site/src/data/people.js exactly. Where a name is carried by
  * more than one person, add "|token" and the token must appear in that person's
  * birth or death string: "Petrus Jacobus Booysen|1812".
@@ -26,17 +30,16 @@ export const families = [
 
   { h: "Petrus Jacobus Booysen|1788", w: "Anna Maria van der Merwe", via: "doc",
     why: "Married 1805 at Graaff-Reinet. NO LONGER TREE-SOURCED: a Dutch Reformed baptism of 4 January 1807 names her as the mother of DAVID SCHALK BOOIJZEN, born 12 December 1806, who is first of the eight on the 1876 Sterfkennis. She died before March 1825 and he died a widower in 1876, so at least one later marriage is missing from this row — and the 1908 notice supplies it.",
-    warn: "The 1876 notice lists eight children and names no mother for any of them. They are drawn under this marriage because it is the only one recorded — not because the document says so.",
+    warn: "The 1876 notice lists eight children and names no mother for any of them. Only David Schalk's baptism names her. The others listed here are drawn under this marriage by inference, and their link to her is marked inferred; the 1812 man's is the one the direct line turns on, and it is not proved. Hendrik Stefanus, the seventh on that notice, is drawn under the second marriage: his own death notice names that mother, and this one died before he was born.",
     src: ["The 1876 Sterfkennis", "/documents/#sterfkennis-1876"],
     kids: [
       { n: "David Schalk Booijsen", via: "doc" },
-      { n: "Magdalena Johanna Booijsen", via: "doc" },
-      { n: "Petrus Jacobus Booysen|1812", via: "line" },
-      { n: "Anna Eliezabet Booijsen", via: "doc" },
-      { n: "Jan Gerthardus Lodewikus Booijsen", via: "doc" },
-      { n: "Eliezabet Cornelia Booijsen", via: "doc" },
-      { n: "Hendrik Stefanus Booijsen", via: "doc" },
-      { n: "Anna Maria Booijsen", via: "doc" }] },
+      { n: "Magdalena Johanna Booijsen", via: "doc", mum: "inf" },
+      { n: "Petrus Jacobus Booysen|1812", via: "line", mum: "inf" },
+      { n: "Anna Eliezabet Booijsen", via: "doc", mum: "inf" },
+      { n: "Jan Gerthardus Lodewikus Booijsen", via: "doc", mum: "inf" },
+      { n: "Eliezabet Cornelia Booijsen", via: "doc", mum: "inf" },
+      { n: "Anna Maria Booijsen", via: "doc", mum: "inf" }] },
 
   { h: "Petrus Jacobus Booysen|1788", w: "Elizabetha van der Merwe", via: "doc",
     why: "A second marriage, and a second van der Merwe. Named as the mother on their son Hendrik Stephanus's 1908 death notice — his age puts his birth about June 1828, three years after the first wife died. It resolves the contradiction this archive had marked Serious, and it means the eight children on the 1876 Sterfkennis cannot all belong to one mother.",
@@ -229,9 +232,15 @@ export const families = [
       { n: "Catherine Mary Sophia Booyzen", via: "line" },
       { n: "Anna Johanna Maria Booyzen (Vermaak)", via: "doc" },
       { n: "Georgina Jeanette Booyzen (Boshoff)", via: "doc" },
-      { n: "Petrus Jacobus “Piet” Booyzen", via: "doc" },
-      { n: "Gertrude Elizabeth Booyzen", via: "doc" },
-      { n: "Gertrude Booyzen", via: "doc" }] },
+      { n: "Petrus Jacobus “Piet” Booyzen", via: "doc" }] },
+
+  { h: "George Downing Mountjoy Booyzen", w: "Gertruida Alexandra Kinnear", via: "doc",
+    why: "His second marriage, at Johannesburg. His death notice names her as the surviving spouse, born Kinnear, married in community of property, and names Anna Pretorius as the spouse who died before him, on 26 February 1944. So this marriage came after that day; no record of it has been read here, and its date is not known.",
+    warn: "Both infants were born after his first wife died, and both death registrations name him as the father. Neither names the mother, and his death notice says there were no children of the last marriage, which is what it would say if both had died before him. That Gertruida was their mother is an inference from the dates, not a reading.",
+    src: ["The 1947 death notice", "/documents/#georges-death-notice-1947"],
+    kids: [
+      { n: "Gertrude Elizabeth Booyzen", via: "doc", mum: "inf" },
+      { n: "Gertrude Booyzen", via: "doc", mum: "inf" }] },
 
   { h: "Nuno Fernando Lerena", w: "Catherine Mary Sophia Booyzen", via: "doc",
     why: "Married 15 January 1949 at St Joseph's, Mayfair — the hinge to the Lerena archive.",
