@@ -60,7 +60,7 @@
     "check:standard": "python3 node_modules/@daviddef/archive-kit/kit/tools/checkstandard.py --dist \"${ARCHIVE_OUT:-dist}\" --index .autolink/names-index.json --config standard.json --living .autolink/living.json --floor .standardfloor.json --strict-config"
   },
   "dependencies": {
-    "@daviddef/archive-kit": "github:daviddef/TheArchiveKit#4846631eabd5cdd4173757ed67f77a0e4604cdfe",
+    "@daviddef/archive-kit": "github:daviddef/TheArchiveKit#e491f708516563da937d93499a597804c6a5f85d",
     "astro": "^5.18.2"
   },
   "devDependencies": {
