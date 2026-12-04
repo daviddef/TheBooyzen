@@ -25,7 +25,12 @@ python3 tools/build-tree-page.py --check           # exit 1 if the page is older
 ```
 
 Needs the Record Atlas checkout (`RECORD_ATLAS`, default `~/Projects/Family Projects/Record Atlas`), read only. The skill's scripts are vendored in `tools/tree-page/`
-(the family-tree-page skill, template 1.6.0), so CI and other sessions do not depend on `~/.claude`.
+(the family-tree-page skill 1.7.5), so CI and other sessions do not depend on `~/.claude`.
+
+Two vendored files carry local changes, to be kept when the skill is next brought over (three-way merge from the skill commit they came from, then parse every `<script>` of the built page and open it):
+
+- `check_tree_page.py`: the block that checks living rows.
+- `tree-views.template.html`: living rows are not loaded into the maps; the "Not drawn yet" list, its summary and its panel also say "no death recorded" and "no birth year", and a row's place is labelled as a birth place.
 
 ## Where each thing comes from
 
@@ -35,7 +40,10 @@ Needs the Record Atlas checkout (`RECORD_ATLAS`, default `~/Projects/Family Proj
   son"; or a married woman's birth name in the variants field ("born Mountjoy", "geboren Dormehl"). Everything else is unknown (`u`), and the viewer (skill 1.7.0) then says parent, child, spouse,
   sibling and "uncle or aunt". `tree.report.json` (`adapter.sex_by_source_drawn`) counts each source.
 - **Dates and places** are the archive's born and died fields, read the way `tools/familylines.mjs` reads them (`field()` is ported into `tools/build-tree-page.py` and was checked against
-  the JavaScript on every person: no difference). A year the field qualifies (c., bef., aft., bapt.) is drawn as an estimate. A burial place is not a death place.
+  the JavaScript on every person: no difference). A year the field qualifies (c., bef., aft., bapt.) is drawn as an estimate.
+- **A place of death is the died field's, or none** (skill 1.7.4). Not a birth place, not a burial place ("buried ..."), not the place on a gravestone or in a burial register (`NOT_A_PLACE_OF_DEATH`), and not one the field gives as "probably". With none, `tree.json` carries `dpu`, and `dpt` (the record's words) where the field names a place the map cannot show.
+- **An exact year is one the record gives.** `bye` / `dya` ("c.") mark a birth or death year that is approximate, bounded ("before"), doubted, taken from a baptism or burial, or listed in `BIRTH_YEAR_UNSURE` / `DEATH_YEAR_UNSURE` (an estate reference, an age at death, a stone matched by name). `dye` ("?") is only for no recorded year of death, or only a year the person outlived ("after"). Nobody born after 1920 may lose it without a decision: the Record Atlas Canvas reads it.
+- **The three tables** in `tools/build-tree-page.py` are keyed by the person and the opening words of the field; if the record changes, the build stops until the entry is decided again.
 - **Estimates the converter makes** are flagged on the page: "c. 1760" is a birth taken from a child, parent or spouse; "1760–?" is a death not recorded. They are estimates for drawing, not findings.
 - **Evidence grade of a parent link** is the household's `via` for the child: read in a record or the direct line (`doc`, `line`) is 2, inferred (`inf`) is 1, the family tree (`tree`) is 0 and is drawn dashed.
 - **Colour** is the archive's own line (the `l` of a person in people.json: the seven with most people drawn, the rest together), not a surname spelling. Which spellings are one name is the
@@ -43,7 +51,7 @@ Needs the Record Atlas checkout (`RECORD_ATLAS`, default `~/Projects/Family Proj
 
 ## Full dates (bd, dd)
 
-`tree.json` carries two optional fields per person, for the Record Atlas Tree Canvas: `bd` (full birth date) and `dd` (full death date), each as the person page prints the date: `"23 Mar 1850"` (day not padded, English month abbreviation), cut from the front of `people.json`'s own `b` / `d`. The place and the rest of the field are not part of it. A field is present only when a day is known: a year alone, a year and month, an approximate date (`c. 1850`, `bef.`), a baptism (`bapt. 4 Jul 1810`) or a burial gets none (`by` / `dy` and the `bye` / `dye` flags carry those). Only people the converter draws can have one, so never a living person. Written by `tools/build-tree-page.py` (`FULLDATE`).
+`tree.json` carries two optional fields per person, for the Record Atlas Tree Canvas: `bd` (full birth date) and `dd` (full death date), each as the person page prints the date: `"23 Mar 1850"` (day not padded, English month abbreviation), cut from the front of `people.json`'s own `b` / `d`. The place and the rest of the field are not part of it. A field is present only when a day is known: a year alone, a year and month, an approximate date (`c. 1850`, `bef.`), a baptism (`bapt. 4 Jul 1810`), a burial, or a date the record doubts gets none (`by` / `dy` and the `bye` / `dya` / `dye` flags carry those). Only people the converter draws can have one, so never a living person. Written by `tools/build-tree-page.py` (`FULLDATE`).
 
 ## Corrections (cx)
 
@@ -51,7 +59,7 @@ Needs the Record Atlas checkout (`RECORD_ATLAS`, default `~/Projects/Family Proj
 
 ## Everyone is in tree.json (`undrawn`)
 
-`tree.json` lists every published person, drawn or not (David, 17 Nov 2026: what the archive publishes, the Record Atlas Tree Canvas draws). The people the maps can draw are in `people`. The rest are in `undrawn`, each with `why`: `year` or `place` (a recorded death the maps could not place) or `death` (no death recorded, and older than the living line, so not living by the estate rule), and the details the Canvas draws an unplaced card from: `given`, `sur`, `sex`, `by`, `dy`, `bd`, `dd`, `cx`, `slug`, `page`, and `father`, `mother`, `spouse`, `kids` (tree ids, only of people who are themselves in the file; the links run from an undrawn person to the people around them, and a drawn person's own lists are not extended, so the maps do not change). Living and held-out people are never listed (see "Who is not here"). A register row that is a stand-in ("Unnamed Child Booijsen", "Unknown ...") and not a person with a page is listed as a plain `Unknown` card with `placeholder: true` and no dates, places or page (derived from `register.json`; one today). The register's other index lines are source lines, not people, and are not listed.
+`tree.json` lists every published person, drawn or not (David, 17 Nov 2026: what the archive publishes, the Record Atlas Tree Canvas draws). The people the maps can draw are in `people`. The rest are in `undrawn`, each with `why`: `year` or `place` (a recorded death the maps could not place) or `death` (no death recorded, and older than the living line, so not living by the estate rule), and the details the Canvas draws an unplaced card from: `given`, `sur`, `sex`, `by`, `dy`, `bye`, `dya`, `dye`, `b` (a birth year only), `place` (a birth place only), `bd`, `dd`, `cx`, `slug`, `page`, and `father`, `mother`, `spouse`, `kids` (tree ids, only of people who are themselves in the file; the links run from an undrawn person to the people around them, and a drawn person's own lists are not extended, so the maps do not change). Living and held-out people are never listed (see "Who is not here"). A register row that is a stand-in ("Unnamed Child Booijsen", "Unknown ...") and not a person with a page is listed as a plain `Unknown` card with `placeholder: true` and no dates, places or page (derived from `register.json`; one today). The register's other index lines are source lines, not people, and are not listed.
 
 ## Who is not here
 
