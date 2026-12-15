@@ -47,6 +47,6 @@ export const MENU = [
     ] },
   ]],
   /* THE NAME IS ITS OWN GROUP, AND IT IS THE ESTATE'S NAME FOR IT (unchanged). */
-  ["The name", [["/name/", "The Name"], ["/namesakes/", "The forenames"]]],
+  ["The name", [["/name/", "The Name"], ["/namesakes/", "Namesakes"]]],
   ["Research", navGroups],
 ];
