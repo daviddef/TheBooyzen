@@ -404,7 +404,9 @@ def main():
     # A rendering filter can only ever print fewer; a person printing MORE than
     # the file holds means dist and dossiers.json are different generations.
     # Either way the number under somebody's name is not the number behind it.
-    P_EXCERPT = re.compile(r'<p style="font-size:14\.5px;line-height:1\.66;margin:0">\u2026.*?\u2026</p>', re.S)
+    # Since kit pin 63f1390 (PR #48, the shared text scale) the kit wraps a paragraph's text in <span class="ts-p">, so the
+    # pattern must let the span stand between the <p> and the ellipsis; without it 317 pages "printed fewer" than they stored.
+    P_EXCERPT = re.compile(r'<p style="font-size:14\.5px;line-height:1\.66;margin:0">(?:<span class="ts-p">)?\u2026.*?\u2026(?:</span>)?</p>', re.S)
     try:
         doss = load("dossiers.json")["people"]
     except Exception:
