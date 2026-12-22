@@ -120,15 +120,61 @@ Albany Museum, and a chase to the Western Cape Archives.
 recipient and what we would do with the answer. **Pietermaritzburg and any request that asks the recipient to
 search or copy at a fee wait until David says money is available.**
 
-### 5. Holds, not steps
+### 5. Open question 1: the two Barry men on the Cape rebel register
+
+**Known (from the question's own text).** The Anglo-Boer War Museum's rebel register returns no Booyzen, and 26
+Booysens, all from the Northern Cape or Griqualand West. It returns four Barrys, of whom two are in this family's
+own district: a farmer of Ivanhoe, tried in June 1901, and a farmer of Jerpoint, whom the question identifies as
+Kathleen Barry's brother (the same man who signed his mother's 1915 death notice). The register gives no birth
+dates or parents, so **identity is not proven**. The question's title also names three Transvaal prisoners of war;
+read `/rebels/` before starting, because that is where they are told.
+
+**First task (free, one sitting).** Close the identification of the two Barry men.
+- a. Re-read their two register entries and write down, from the entry and nothing else, what each says (name as
+  printed, farm, district, date tried, outcome).
+- b. Search NAAIRS (Atlas provider `naairs`) for trial or rebel files for the Barkly East and Wodehouse districts,
+  1901, under Barry and the farm names. **NAAIRS has two endpoints that can disagree; a nil must name which one
+  was used and on what date.** Record the file references found, whether or not they name the two men.
+- c. Compare each man's age or details in any file found with what the archive holds for the brother. If a file
+  gives an age or a parent, that is the identification. If not, the row says "not proven" and what would prove it.
+
+**Not free, so not started.** Reading the files themselves is in the Western Cape Archives reading room (Atlas
+provider `wcars-western-cape-archives`), and the published three-volume Rebel Record is a purchase or a library
+visit. Both wait on David.
+
+**Done when.** The two men are matched to the brother or ruled out, or the row names the file that would decide it.
+The Atlas lists no provider for the Cape rebel trial files themselves (my keyword search of the provider list
+found NAAIRS and the Cape Town repository only), so a row should be passed on to the Atlas as a gap.
+
+### 6. Open question 11: where the farm went between 1879 and 1905
+
+**Known.** He is a farmer of Lady Grey at his 1879 marriage and a mason at his death in 1905; something took the land
+between. Two earlier searches were void, and the question says why: the Farm List is an Orange Free State land roll,
+so a Cape farm not appearing in it says nothing. The War Losses Compensation Commission (Cape, 1902) files are
+catalogued by sub-commissioner and volume, not by claimant, and the control searches (Smit, Schoeman, Barry) also
+returned nothing, so a name search cannot reach them.
+
+**First task (free, one sitting).** Do not search the Commission again. Find out what *can* be searched for the
+farm, and write down the answer before searching any name.
+- a. Ask what name-indexed land record exists for the Barkly East, Lady Grey and Wodehouse districts for 1860 to
+  1905 (Cape quitrent and freehold registers, the Deeds Registry), and who holds it. The Atlas lists no such
+  provider, so this is a research step before it is a search, and its output is a **provider the Atlas lacks**.
+- b. Use the three farm names the archive already holds (Caerlaverock, Manorowen, Wolwekloof) as search terms in
+  NAAIRS, with a **control search** of a farm that is known to exist in the same district, so that a nil can
+  be read: a nil without a control that returns something is void, as the question's own history shows.
+- c. Log the row either way, with the control result beside it.
+
+**Done when.** One name-indexed record series for the district is identified and a control search shows it can
+return a farm, or the row says plainly that no such series is reachable from here.
+
+### 7. Holds, not steps
 
 - **Pretoria estates (six files)** are held on cost. Step 1c is the only one worth a free retest, and it costs one
   image view.
 - **The private researcher** has been told not to travel and is released. Nothing is owed or to be ordered.
-- **Questions 1 and 11** (the prisoners of war; the land register) are real work but each needs a defined first
-  task before it is a step. I would add them only after steps 1 to 3 have shown how much the walks cost.
+- **Questions 1 and 11** are steps 5 and 6 above, each reduced to a first task that is free and can be finished.
 
-### 6. Things this plan deliberately leaves out
+### 8. Things this plan deliberately leaves out
 
 - Any search for a living person or for the two testers.
 - The two sisters' deaths (audit J2) and the five people held under the 80-year rule: David has ruled, and the
