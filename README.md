@@ -10,19 +10,21 @@ An evidence-first family archive for the **Booyzen** family — of Graaff-Reinet
 
 ## The site
 
-Published at **https://daviddef.github.io/TheBooyzen/** — 139 pages, built with Astro.
+Published at **https://booyzen.defranceski.com/**, built with Astro. No count is written here: the home page's
+numbers panel is drawn from the data at every build (people, searches, corrections, documents), and a number in this file
+was out of date within weeks the last time one was kept.
 
 | | |
 |---|---|
-| **[The tree](https://daviddef.github.io/TheBooyzen/tree/)** | An ancestor chart with the four walls marked, and why each one is different |
-| **[The timeline](https://daviddef.github.io/TheBooyzen/timeline/)** | 43 dated events, 1779–2013, each with a document behind it |
-| **[The atlas](https://daviddef.github.io/TheBooyzen/atlas/)** | 32 places, plotted from latitude and longitude |
-| **[Everyone](https://daviddef.github.io/TheBooyzen/people/)** | 84 people, each with a dossier gathering every mention of them anywhere on the site |
-| **[The places](https://daviddef.github.io/TheBooyzen/places/)** | 28 places, each with what happened there and who the archive puts there |
-| **[The plates](https://daviddef.github.io/TheBooyzen/gallery/)** | All 88 document images, with a lightbox |
-| **[What was searched](https://daviddef.github.io/TheBooyzen/searched/)** | 53 queries, 28 of which returned nothing — with their exact wording |
-| **[The research log](https://daviddef.github.io/TheBooyzen/log/)** | 29 entries, 14 of them retractions |
-| **[Search](https://daviddef.github.io/TheBooyzen/search/)** | One box over people, places, pages and 310 section headings |
+| **[Our line, drawn](https://booyzen.defranceski.com/tree/)** | An ancestor chart with the walls marked, and why each one is different |
+| **[The timeline](https://booyzen.defranceski.com/timeline/)** | Dated events, each with a document behind it |
+| **[The atlas](https://booyzen.defranceski.com/atlas/)** | The places, plotted from latitude and longitude |
+| **[Everyone](https://booyzen.defranceski.com/people/)** | Every person, each with a page gathering every mention of them on the site |
+| **[The places](https://booyzen.defranceski.com/places/)** | Each place, with what happened there and who the archive puts there |
+| **[The plates](https://booyzen.defranceski.com/gallery/)** | The document images, with a lightbox |
+| **[What was searched](https://booyzen.defranceski.com/searched/)** | Every query, with its exact wording and what it returned |
+| **[What changed](https://booyzen.defranceski.com/changes/)** | The work and the retractions, newest first |
+| **[Search](https://booyzen.defranceski.com/search/)** | One box over people, places, pages and section headings |
 
 Person names link themselves to that person's page **when the site is built**, not in the browser
 (`npm run autolink`, the kit's `autolink.py`, run right after `astro build`): the first mention of each
