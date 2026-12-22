@@ -27,19 +27,6 @@
     },
     {
      "name": "Petrus Jacobus Booysen",
-     "years": "c. 1788–1876",
-     "origin": "Graaff-Reinet",
-     "originGrade": "doc",
-     "spouse": "Anna Maria van der Merwe",
-     "spouseOrigin": "place not known",
-     "atPlace": "district Rustenburg",
-     "atYear": "1876",
-     "living": false,
-     "person": "petrus-jacobus-booysen",
-     "spousePerson": "anna-maria-van-der-merwe"
-    },
-    {
-     "name": "Petrus Jacobus Booysen",
      "years": "1812–1884",
      "origin": "district Graaff-Reinet",
      "originGrade": "doc",
@@ -50,6 +37,19 @@
      "living": false,
      "title": "On our direct line, generation 3. Born in the district of Graaff-Reinet by his death notice; a farmer at Zevenfontein who owned his clothes; he shares his father's person page, so this card has no link of its own",
      "spousePerson": "johanna-catharina-mountjoy"
+    },
+    {
+     "name": "Petrus Jacobus Booysen of 1812",
+     "years": "1812–1884",
+     "origin": "Graaff-Reinet",
+     "originGrade": "doc",
+     "spouse": "Johanna Catharina Mountjoy",
+     "spouseOrigin": "of Graaff-Reinet",
+     "atPlace": "",
+     "atYear": "",
+     "living": false,
+     "spousePerson": "johanna-catharina-mountjoy",
+     "person": "petrus-jacobus-booysen-of-1812"
     },
     {
      "name": "Willem Hermanus Booyzen",
@@ -93,13 +93,24 @@
    ],
    "connections": [
     {
-     "ourSlug": "petrus-jacobus-booysen",
-     "ourGeneration": 2,
-     "theirSlug": "gerthardus-lodewikus-booysen",
-     "theirName": "Gerthardus Lodewikus Booysen",
+     "ourSlug": "johanna-catharina-mountjoy",
+     "ourGeneration": 3,
+     "theirSlug": "petrus-jacobus-booysen-of-1812",
+     "theirName": "Petrus Jacobus Booysen of 1812",
+     "theirOrigin": "of Graaff-Reinet",
+     "relation": "married",
+     "grade": "doc",
+     "storyHref": "/story/#pj1812",
+     "note": "Married at Cradock 4 November 1838."
+    },
+    {
+     "ourSlug": "willem-hermanus-william-henry-booyzen",
+     "ourGeneration": 4,
+     "theirSlug": "petrus-jacobus-booysen-of-1812",
+     "theirName": "Petrus Jacobus Booysen of 1812",
      "relation": "son of",
-     "grade": "inf",
-     "storyHref": "/story/#pj1788"
+     "grade": "doc",
+     "storyHref": "/story/#wh"
     },
     {
      "ourSlug": "george-downing-mountjoy-booyzen",
@@ -129,7 +140,7 @@
    "statusNote": "earliest man born “Europe” c. 1782, parents not known",
    "span": [
     1782,
-    1961
+    1963
    ],
    "cards": [
     {
@@ -150,11 +161,12 @@
      "years": "1819–1863",
      "origin": "Graaff-Reinet",
      "originGrade": "doc",
-     "spouse": "Petrus Jacobus Booysen",
-     "spouseOrigin": "of district Graaff-Reinet",
+     "spouse": "Petrus Jacobus Booysen of 1812",
+     "spouseOrigin": "of Graaff-Reinet",
      "atPlace": "Zevenfontein, Brak River",
      "atYear": "1863",
      "living": false,
+     "spousePerson": "petrus-jacobus-booysen-of-1812",
      "person": "johanna-catharina-mountjoy"
     }
    ],
@@ -444,7 +456,7 @@
      "origin": "place not known",
      "originGrade": "doc",
      "spouse": "Petrus Jacobus Booysen",
-     "spouseOrigin": "of Graaff-Reinet",
+     "spouseOrigin": "of district Graaff-Reinet",
      "atPlace": "",
      "atYear": "",
      "living": false,
@@ -452,29 +464,9 @@
      "person": "anna-maria-van-der-merwe"
     }
    ],
-   "connections": [
-    {
-     "ourSlug": "petrus-jacobus-booysen",
-     "ourGeneration": 2,
-     "theirSlug": "anna-maria-van-der-merwe",
-     "theirName": "Anna Maria van der Merwe",
-     "theirOrigin": "place not known",
-     "relation": "married",
-     "grade": "doc",
-     "storyHref": "/story/#pj1788",
-     "note": "Married 1805 at Graaff-Reinet."
-    },
-    {
-     "ourSlug": "petrus-jacobus-booysen",
-     "ourGeneration": 2,
-     "theirSlug": "elizabetha-van-der-merwe",
-     "theirName": "Elizabetha van der Merwe",
-     "relation": "married",
-     "grade": "doc",
-     "storyHref": "/story/#pj1788",
-     "note": "A second marriage, and a second van der Merwe."
-    }
-   ]
+   "notConnected": {
+    "why": "No one on the story's ribbon, or married to one of them, is the child, parent, spouse or sibling of a van der Merwe. The nearest the archive's households and chart bring the family to the line: Anna Maria van der Merwe was the mother of Petrus Jacobus Booysen of 1812, the father of Willem Hermanus “William Henry” Booyzen (our line, generation 4)."
+   }
   },
   {
    "id": "schoeman",
@@ -623,7 +615,7 @@
     }
    ],
    "notConnected": {
-    "why": "No one on the story's ribbon, or married to one of them, is the child, parent, spouse or sibling of a Lowies. The nearest the archive's households and chart bring the family to the line: Charles Petrus Barend Lowies married Johanna Elena Stols, who married David Schalk Booysen, the son of Petrus Jacobus Booysen (our line, generation 3)."
+    "why": "No one on the story's ribbon, or married to one of them, is the child, parent, spouse or sibling of a Lowies. The nearest the archive's households and chart bring the family to the line: Charles Petrus Barend Lowies married Johanna Elena Stols, who married David Schalk Booysen, the son of Johanna Catharina Mountjoy (our line, generation 3)."
    }
   },
   {

@@ -253,34 +253,6 @@
      {
       "kind": "today",
       "line": "from",
-      "place": "Graaff-Reinet",
-      "svg": "south-africa-flags--era-1994.svg",
-      "flag": "south-africa-flags--era-1994",
-      "country": "ZA",
-      "year": null,
-      "label": "from Graaff-Reinet: South Africa today",
-      "grade": "doc"
-     },
-     {
-      "kind": "today",
-      "line": "at",
-      "place": "district Rustenburg",
-      "svg": "south-africa-flags--era-1994.svg",
-      "flag": "south-africa-flags--era-1994",
-      "country": "ZA",
-      "year": null,
-      "label": "at district Rustenburg: South Africa today",
-      "grade": "doc"
-     }
-    ]
-   },
-   {
-    "card": 3,
-    "name": "Petrus Jacobus Booysen",
-    "flags": [
-     {
-      "kind": "today",
-      "line": "from",
       "place": "district Graaff-Reinet",
       "svg": "south-africa-flags--era-1994.svg",
       "flag": "south-africa-flags--era-1994",
@@ -298,6 +270,34 @@
       "country": "ZA",
       "year": null,
       "label": "at Zevenfontein: South Africa today",
+      "grade": "doc"
+     },
+     {
+      "kind": "today",
+      "line": "spouse",
+      "place": "Graaff-Reinet",
+      "svg": "south-africa-flags--era-1994.svg",
+      "flag": "south-africa-flags--era-1994",
+      "country": "ZA",
+      "year": null,
+      "label": "spouse of Graaff-Reinet: South Africa today",
+      "grade": "doc"
+     }
+    ]
+   },
+   {
+    "card": 3,
+    "name": "Petrus Jacobus Booysen of 1812",
+    "flags": [
+     {
+      "kind": "today",
+      "line": "from",
+      "place": "Graaff-Reinet",
+      "svg": "south-africa-flags--era-1994.svg",
+      "flag": "south-africa-flags--era-1994",
+      "country": "ZA",
+      "year": null,
+      "label": "from Graaff-Reinet: South Africa today",
       "grade": "doc"
      },
      {
@@ -457,12 +457,12 @@
      {
       "kind": "today",
       "line": "spouse",
-      "place": "district Graaff-Reinet",
+      "place": "Graaff-Reinet",
       "svg": "south-africa-flags--era-1994.svg",
       "flag": "south-africa-flags--era-1994",
       "country": "ZA",
       "year": null,
-      "label": "spouse of district Graaff-Reinet: South Africa today",
+      "label": "spouse of Graaff-Reinet: South Africa today",
       "grade": "doc"
      }
     ]
@@ -633,12 +633,12 @@
      {
       "kind": "today",
       "line": "spouse",
-      "place": "Graaff-Reinet",
+      "place": "district Graaff-Reinet",
       "svg": "south-africa-flags--era-1994.svg",
       "flag": "south-africa-flags--era-1994",
       "country": "ZA",
       "year": null,
-      "label": "spouse of Graaff-Reinet: South Africa today",
+      "label": "spouse of district Graaff-Reinet: South Africa today",
       "grade": "doc"
      }
     ]
