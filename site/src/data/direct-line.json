@@ -15,6 +15,12 @@
    "name": "Petrus Jacobus Booysen"
   },
   {
+   "slug": "petrus-jacobus-booysen-of-1812",
+   "generation": 3,
+   "storyChapter": "pj1812",
+   "name": "Petrus Jacobus Booysen"
+  },
+  {
    "slug": "willem-hermanus-william-henry-booyzen",
    "generation": 4,
    "storyChapter": "wh",
@@ -45,7 +51,7 @@
    "slug": "johanna-catharina-mountjoy",
    "generation": 3,
    "storyChapter": "pj1812",
-   "partnerOf": "",
+   "partnerOf": "petrus-jacobus-booysen-of-1812",
    "name": "Johanna Catharina Mountjoy"
   },
   {
@@ -71,11 +77,6 @@
   }
  ],
  "unlinked": [
-  {
-   "generation": 3,
-   "storyChapter": "pj1812",
-   "name": "Petrus Jacobus Booysen"
-  },
   {
    "generation": 7,
    "storyChapter": "us",
