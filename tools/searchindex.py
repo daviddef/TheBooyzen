@@ -17,6 +17,33 @@ from nameforms import unlink  # noqa: E402  (this script's own folder is already
 
 _fold = searchkit.fold
 
+# THE FAMILY'S SPELLINGS ARE ONE NAME TO THE SEARCH BOX (audit E3, 22 December 2026). The box folds accents and nothing else,
+# so ?q=booysen gave 994 results and ?q=booyzen 2,270 for one family, while /people/, /register/ and /searched/ already read
+# site/src/data/namefold.json. The box is the kit's and takes no fold, so the fold goes where the kit reads it: into each row's
+# haystack. A row that holds any spelling of a SURNAME also holds the others, so a query finds every spelling. It widens what
+# a query matches and merges no record (namefold.json's own words). Only surname groups are folded: a group is a surname's if
+# one of its forms is the last word of a person's name in people.json, which keeps Jacobus = James = Koos (given names, and a
+# great deal of noise on a page of 13,000 rows) out of the haystack.
+def _surname_groups():
+    nf = json.load(open(os.path.join("site", "src", "data", "namefold.json"), encoding="utf-8"))["fold"]
+    people = json.load(open(os.path.join("site", "src", "data", "people.json"), encoding="utf-8"))["people"]
+    last = {_fold(re.sub(r"[^\w\s]", " ", p["n"])).split()[-1] for p in people if p.get("n")}
+    groups = {}
+    for form, canon in nf.items():
+        groups.setdefault(_fold(canon), set()).update({_fold(form), _fold(canon)})
+    return [g for g in groups.values() if g & last]
+
+_SURNAME_GROUPS = _surname_groups()
+
+def fold_family(q):
+    words = set(re.findall(r"[a-z0-9]+", q))
+    words |= {w[:-1] for w in words if len(w) > 4 and w.endswith("s")}     # Booyzens, Booysens: the possessive and the plural fold too
+    extra = set()
+    for g in _SURNAME_GROUPS:
+        if g & words:
+            extra |= g - words
+    return q + (" " + " ".join(sorted(extra)) if extra else "")
+
 def to_contract(rows):
     out = []
     for r in rows:
@@ -25,7 +52,9 @@ def to_contract(rows):
         s = r.get("s", r.get("d", ""))
         h = r.get("h", r.get("u", ""))
         q = r.get("q", r.get("x", ""))
-        out.append(searchkit.row(k, t, s, h, q))
+        row = searchkit.row(k, t, s, h, q)
+        row["q"] = fold_family(row["q"])
+        out.append(row)
     return out
 
 # THE BUILD TO READ. ARCHIVE_OUT beats the default, the way it does for every kit
