@@ -94,8 +94,9 @@ if missing:
 #     a NEW one is reported. Adding a name below is a claim that somebody looked.
 CHECKED_SHARED = {
     # name: how many records, and what separates them
-    "George Mountjoy": (2, "the 1823 Cradock saddle maker and his 1889–1963 descendant"),
-    "Petrus Jacobus Booysen": (3, "generations 6 (b. 1788), 5 (b. 1812) and the boy of 1839"),
+    # Dropped 22 Dec 2026 (audit B4). George Mountjoy of 1889 and Petrus Jacobus Booysen of 1812 and of 1839 now carry
+    # the year in their names, as the archive does for every other name two people bear, so each has a page of its own and
+    # the plain names are borne once. A NEW collision is reported again.
     # Dropped 15 Sep 2026. The collision was this archive's own error, not two
     # people sharing a name: it was running Hermanus Pietersen (the husband,
     # m. 5 Apr 1807) and his son Willem Hermanus (bapt. 12 Mar 1809) under one

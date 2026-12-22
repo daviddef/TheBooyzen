@@ -4,7 +4,7 @@
    chart (components/PersonTree.astro) draws relatives as kin.js names them ("Name" or "Name|token"), so this turns the
    file into the same keys the archive's people carry (name and birth field, as kin.js and families.js key them) and
    says, for a relative, what the tint names: the person page's slug, or "gen:N" for a generation of the ribbon that has
-   no person page of its own (the son Petrus Jacobus Booysen, who shares his father's page).
+   no person page of its own.
 
    Matching is on name AND birth, never on name: two of the line are father and son of one name. A living person is
    never tinted here (the living get their name and relationships and nothing more). */

@@ -15,7 +15,7 @@
  *
  * Names must match site/src/data/people.js exactly. Where a name is carried by
  * more than one person, add "|token" and the token must appear in that person's
- * birth or death string: "Petrus Jacobus Booysen|1812".
+ * birth or death string: "Petrus Jacobus Booysen|1788".
  */
 export const families = [
   { h: "Gerthardus Lodewikus Booysen", w: "Magdelena Elisabeth de Beer", via: "doc",
@@ -35,7 +35,7 @@ export const families = [
     kids: [
       { n: "David Schalk Booijsen", via: "doc" },
       { n: "Magdalena Johanna Booijsen", via: "doc", mum: "inf" },
-      { n: "Petrus Jacobus Booysen|1812", via: "line", mum: "inf" },
+      { n: "Petrus Jacobus Booysen of 1812", via: "line", mum: "inf" },
       { n: "Anna Eliezabet Booijsen", via: "doc", mum: "inf" },
       { n: "Jan Gerthardus Lodewikus Booijsen", via: "doc", mum: "inf" },
       { n: "Eliezabet Cornelia Booijsen", via: "doc", mum: "inf" },
@@ -161,13 +161,13 @@ export const families = [
       { n: "Anna Catharina Johanna Olivier", via: "doc" },
       { n: "Ockert Johannes Stephanus Olivier the younger", via: "doc" }] },
 
-  { h: "Petrus Jacobus Booysen|1812", w: "Johanna Catharina Mountjoy", via: "doc",
+  { h: "Petrus Jacobus Booysen of 1812", w: "Johanna Catharina Mountjoy", via: "doc",
     why: "Married at Cradock 4 November 1838. He signed her death notice in 1863; it names her parents and their eight surviving children.",
     src: ["The 1863 death notice", "/documents/"],
     kids: [
       { n: "Jacobus Nicholas Booysen", via: "doc" },
       { n: "Johanna Catharina Booysen", via: "doc" },
-      { n: "Petrus Jacobus Booysen|1839", via: "doc" },
+      { n: "Petrus Jacobus Booysen of 1839", via: "doc" },
       { n: "Anna Catharina Booysen", via: "doc" },
       { n: "David Schalk Booysen|1848", via: "doc" },
       { n: "Willem Hermanus “William Henry” Booyzen", via: "line" },
@@ -175,7 +175,7 @@ export const families = [
       { n: "Jan Gerhardus Lodewicus Booysen", via: "doc" },
       { n: "Jacoba Catharina Booysen", via: "doc" }] },
 
-  { h: "Petrus Jacobus Booysen|1812", w: "Johanna Margaritha Pretorius", via: "doc",
+  { h: "Petrus Jacobus Booysen of 1812", w: "Johanna Margaritha Pretorius", via: "doc",
     why: "The second marriage, unnamed on his own 1884 death notice and finally named by a christening: the 1870 Doop Register enters the parents as “Petrus Jacobus Booyzen en Johanna Margaritha Pretorius”.",
     src: ["The second wife, named at last", "/documents/"],
     kids: [
@@ -324,7 +324,7 @@ export const families = [
     why: "Married at Dordrecht, 8 October 1888, aged 22 and 20.",
     src: ["Two grandparents at a font", "/documents/"],
     kids: [
-      { n: "George Mountjoy|1889", via: "doc" },
+      { n: "George Mountjoy of 1889", via: "doc" },
       { n: "Jan Dirk Abraham Francois Mountjoy", via: "inf" },
       { n: "Fritz Johannes Mountjoy", via: "inf" },
       { n: "Carolina Isabella Margaretha Aletta Mountjoy", via: "inf" },

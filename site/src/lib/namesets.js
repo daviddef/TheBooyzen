@@ -9,7 +9,7 @@
  * counts, so the people listed under "Others of the same name" are exactly the people /who/ listed:
  *   - a dossier is keyed on its person slug AND on the slug of its name, so every address this archive ever published resolves;
  *   - a dossier stands for everyone of the name: the other men of a shared name are in `also`, with no slug of their own, and
- *     they all live on the one person page (Petrus Jacobus Booysen is three men on one page);
+ *     they all live on the one person page (until 22 December 2026 Petrus Jacobus Booysen was three men on one page; now only a name this archive has not yet told apart is);
  *   - a dossier named with a qualifier ("George Mountjoy of Kokstad") joins the set of the name before " of " when this
  *     archive has a page for that name and the person slug says the same (<name slug>-of-...).
  * Names READ from FamilySearch index rows and held in no family file (readnames.json) have no person page, so they keep a name
