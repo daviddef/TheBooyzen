@@ -186,15 +186,10 @@ STEP="build_records.py"; python3 tools/build_records.py
 # The brackets are LOAD-BEARING, not style - see "THE TWO BUILD STEPS RUN IN
 # SUBSHELLS" above. `cd site && ... && cd ..` does not abort under set -e.
 STEP="second pass - the full build WITH every gate"; ( cd site && npm run build >/dev/null )
-STEP="links.py"; python3 tools/links.py
-# WHOSE READERS IS THIS ARCHIVE COUNTING? Reads the BUILT html and picks the archive by
-# ORIGIN. Added 12 October 2026 after Lerena, D'Arcy and Blazevic spent hours logging
-# every pageview to the Defranceschi counter: Base.astro found its ring entry by base,
-# base became "" for all of them, and find() returned the first. The decisions check
-# did not catch it because it re-derived the counter with the same wrong rule. Written
-# by the D'Arcy session; shown here to fail on a build with the counters swapped.
-STEP="check_counter.py"; python3 tools/check_counter.py
-STEP="checkatlas.py"; python3 tools/checkatlas.py --data site/src/data --dist "$OUT"
-STEP="checkregisters.py"; python3 tools/checkregisters.py --dist "$OUT"
-STEP="drift.py"; python3 tools/drift.py
+# FIVE CHECKS USED TO RUN HERE AND NOWHERE ELSE (moved 23 December 2026; audit C5). links.py, check_counter.py,
+# checkatlas.py, checkregisters.py and drift.py ran as steps of this script, and GitHub Actions runs only
+# `npm run build`, so a push that broke any of them deployed. They are `npm run check:tools` now, the last step of
+# `npm run build`, so the second pass above runs them and so does CI. Their output is hidden with the rest of that
+# pass's; when one refuses, `cd site && npm run check:tools` prints why, and prints the advisory lines too. Do not
+# add a step here that the deploy does not also run.
 echo "build complete"
