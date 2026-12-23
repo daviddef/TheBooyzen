@@ -17,6 +17,12 @@ DATES AND PLACES come from the archive's own born and died fields, read the way 
 the part before the first comma is the date, the part after is the place, and a baptism's or a burial's place is named as such; a burial place is NOT a death place).
 A year the field qualifies ("c. 1788", "bef. 1828", "bapt. 1741") is drawn as an estimate, "c. 1788", never as exact.
 
+A PLACE OF DEATH AND AN EXACT YEAR ARE STATED ONLY WHERE THE RECORD HAS THEM (family-tree-page 1.7.4). A place of death is the one the died field gives, never a burial
+place, a cemetery or grave (NOT_A_PLACE_OF_DEATH), a place the field doubts, or a birth place. With none, tree.json says `dpu` (and `dpt`, the record's words, where the
+field names a place the map cannot show). A year the record gives as approximate, bounded ("before"), doubted, from a baptism or a burial, or one its note cannot settle
+(BIRTH_YEAR_UNSURE, DEATH_YEAR_UNSURE) is `bye` / `dya` ("c."). `dye` ("?") means only that no year of death is recorded, or only a year the person died after.
+All of it is read by read_born() and read_died(), for the drawn people and the `undrawn` rows alike.
+
 PLACES are resolved through data/tree-page/place_map.json, never guessed: the town and point data/era-ground.tsv + data/era-towns.tsv already decided for a string, then the
 strings decided by hand in place-additions.json (each with its reason), then a place the Record Atlas names uniquely in the country the string names. Anything else is
 listed in tree.report.json (unresolved_places). A person with no place of their own is drawn at a relative's birth place and carries the page's "*" (bpe); a person with no
@@ -84,10 +90,83 @@ def field(s):
         places.append(re.sub(r"\s*\((?!\?\))[^)]{4,}\)", "", part).strip())
     return {"year": year, "place": ", ".join(x for x in places if x), "event": event}
 
-def gdate(year):
+def gdate(year, approx=False):
+    """The GEDCOM date: the field's own qualifier, else ABT for a year that is not exact (a bare year looks exact to the converter)."""
     if not year: return ""
     q, _, y = year.rpartition(" ")
-    return {"c.": "ABT ", "bef.": "BEF ", "aft.": "AFT ", "bapt.": "ABT "}.get(q, "") + y
+    return {"c.": "ABT ", "bef.": "BEF ", "aft.": "AFT ", "bapt.": "ABT "}.get(q, "ABT " if approx else "") + y
+
+# ---------------------------------------------------------------- what a born / died field does NOT support (family-tree-page 1.7.4)
+# Each table is keyed by the person's slug and holds the words the field must START with, so a changed record stops the build and the entry is decided again.
+# The died field's place is where the grave or the burial register is, not where the person died: the person's own note gives no other source for it.
+NOT_A_PLACE_OF_DEATH = {
+    "gerrit-jacobus-booysen":                ("Aug 1951, Middelburg", "the month and year are read off the stone in Middelburg main cemetery"),
+    "joseph-charles-daschner":               ("1992, RYNSOORD, Benoni", "a gravestone in Rynsoord cemetery"),
+    "david-schalk-booyzen-of-1940":          ("1966, ZANDFONTEIN, Pretoria", "a gravestone in Zandfontein cemetery"),
+    "elizabeth-magrieta-booyzen":            ("1982, SILVERTON, Pretoria", "a gravestone in Silverton main cemetery"),
+    "johanna-catharina-booyzen-of-1940":     ("1982, REBECCA STREET, Pretoria", "a gravestone in Rebecca Street cemetery"),
+    "stephanus-francois-booyzen-the-younger": ("1991, SILVERTON, Pretoria", "a gravestone in Silverton main cemetery"),
+    "willem-hendrik-booyzen":                ("2000, SILVERTON, Pretoria", "a gravestone in Silverton main cemetery"),
+    "fritz-johannes-mountjoy":               ("1973, BARKLY EAST", "a gravestone in Barkly East main cemetery"),
+    "g-a-kolbe-of-piet-retief":              ("7 Jan 1913, Piet Retief", "a gravestone at Piet Retief"),
+    "a-m-kolbe-of-piet-retief":              ("21 Sep 1907, Piet Retief", "the same stone"),
+    "p-j-kolbe-of-piet-retief":              ("28 Nov 1919, Piet Retief", "a gravestone at Piet Retief"),
+    "mary-kolbe-the-younger":                ("15 Aug 1824, German Lutheran Church", "the church's burial register"),
+}
+# A year the field prints bare that the record does not support as exact.
+BIRTH_YEAR_UNSURE = {
+    "magdelena-elisabeth-de-beer":           ("1754", "the year of a baptism (16 October 1754, de Villiers), see /corrections/"),
+    "catharina-wilhelmina-kolbe":            ("1844", "taken from an age at death; the marriage record implies 1843"),
+}
+DEATH_YEAR_UNSURE = {
+    "jacobus-nicholas-booysen":              ("1923", "the year of an estate reference; the file is not read"),
+    "petronella-jacoba-adriana-kolbe":       ("1959 — estate", "the year of an estate reference; the estate is not read"),
+    "henry-james-kolbe-barry":               ("1958 — estate", "the year of an estate reference; the estate is not read"),
+    "frederick-fortunatus-werdmuller":       ("1953 — estate", "the year of an estate reference"),
+    "thomas-jacobus-mountjoy":               ("1827", "inferred from his absence from his father's death notice"),
+    "joseph-charles-daschner":               ("1992", "«now probably a grave»: a stone matched on a name and an initial"),
+    "elizabeth-magrieta-booyzen":            ("1982", "a stone matched on a name: «a match, not a document»"),
+    "johanna-catharina-booyzen-of-1940":     ("1982", "a stone matched on a name: «a match, not a document»"),
+    "stephanus-francois-booyzen-the-younger": ("1991", "a stone matched on a name: «a match, not a document»"),
+    "willem-hendrik-booyzen":                ("2000", "a stone matched on a household name: «the weakest of the five matches»"),
+}
+BIRTH_DOUBT = re.compile(r"counting back|\bor\s+(1[5-9]\d\d|20\d\d)\b", re.I)          # «about May, counting back his age at death», «1844 or 1845», «1859, or 1857»
+DEATH_DOUBT = re.compile(r"—\s*probably\b", re.I)                                          # «1867, Lambeth — probably»: neither the year nor the place is settled
+BOUND = re.compile(r"\bbef\.\s+(?:[A-Z][a-z]+\.?\s+)?(1[5-9]\d\d|20\d\d)\b")                  # «a minor, bef. 1904»: the bound follows other words, which field() does not read as a year
+
+def listed(table, p, raw):
+    """True when this person's field is the one a table above decided on."""
+    hit = table.get(lf.slug(p["n"]))
+    return bool(hit) and raw.startswith(hit[0])
+
+def check_tables(people):
+    """Every entry above must still match exactly one person's field, or the build stops."""
+    for name, table, key in (("NOT_A_PLACE_OF_DEATH", NOT_A_PLACE_OF_DEATH, "d"), ("BIRTH_YEAR_UNSURE", BIRTH_YEAR_UNSURE, "b"), ("DEATH_YEAR_UNSURE", DEATH_YEAR_UNSURE, "d")):
+        for sl, (words, _why) in table.items():
+            n = sum(1 for p in people if lf.slug(p["n"]) == sl and str(p.get(key) or "").startswith(words))
+            if n != 1: sys.exit("%s[%r]: %d people have a %r field starting %r; decide the entry again" % (name, sl, n, key, words))
+
+def read_born(p):
+    """The born field: its year and place, whether the year is only a baptism's, whether it is doubted, and whether it is anything but exact."""
+    raw = str(p.get("b") or ""); f = field(raw); year = f["year"]
+    chr_ = bool(re.match(r"\s*bapt", raw, re.I))                                              # the field OPENS with the baptism: the year is the baptism's. «1 Mar 1876, baptised ...» is a birth date
+    doubted = bool(year) and bool(BIRTH_DOUBT.search(raw) or listed(BIRTH_YEAR_UNSURE, p, raw))
+    approx = bool(year) and (doubted or chr_ or " " in year)
+    return {"year": year, "place": f["place"], "chr": chr_, "doubted": doubted, "approx": approx}
+
+def read_died(p):
+    """The died field: its year; `approx` (c.), or `after` (no year of death, only one the person outlived); the place of death, "" unless the field gives one."""
+    raw = str(p.get("d") or ""); f = field(raw); year = f["year"]
+    if not year:
+        m = BOUND.search(re.split(r"\s+—\s+", raw)[0])
+        if m: year = "bef. " + m.group(1)
+    buried = bool(re.match(r"\s*buried", raw, re.I))                                          # the year is the burial's. «13 Apr 1832, buried 22 Apr 1832» is a death date
+    doubted = bool(DEATH_DOUBT.search(raw))
+    after = year.startswith("aft.")
+    approx = bool(year) and not after and (buried or doubted or " " in year or listed(DEATH_YEAR_UNSURE, p, raw))
+    # a burial anywhere in the field means the place read is the burial's («..., buried 3 Jul 1814, German Lutheran Church»)
+    place = "" if f["event"] == "burial" or doubted or listed(NOT_A_PLACE_OF_DEATH, p, raw) else f["place"]
+    return {"year": year, "place": place, "buried": buried, "after": after, "approx": approx}
 
 # ---------------------------------------------------------------- names, as the archive's own families.js splits them
 PARTICLE = r"(?:van|von|de|du|der|den|ten|te)"
@@ -175,6 +254,7 @@ def build_model():
 
 def write_ged(path):
     people, living, held, omitted, hh, marr, sex, pid, sexsrc = build_model()
+    check_tables(people)
     fam_of = {}; famrec = {}; childgrade = {}; second_parentage = 0
     def fam(h, w):
         k = (h, w)
@@ -204,18 +284,18 @@ def write_ged(path):
     for i, p in enumerate(people):
         if i in omitted: continue
         given, sur = split_name(p["n"])
-        bf, df = field(p.get("b")), field(p.get("d"))
+        bf, df = read_born(p), read_died(p)
         fields[i] = (bf, df)
         out += ["0 @%s@ INDI" % pid(i), "1 NAME %s /%s/" % (given, sur), "1 SEX %s" % sex.get(i, "U")]
         if bf["year"] or bf["place"]:
-            out.append("1 CHR" if bf["event"] == "baptism" else "1 BIRT")
-            if bf["year"]: out.append("2 DATE %s" % gdate(bf["year"]))
+            out.append("1 CHR" if bf["chr"] else "1 BIRT")
+            if bf["year"]: out.append("2 DATE %s" % gdate(bf["year"], bf["approx"]))
             if bf["place"]: out.append("2 PLAC %s" % bf["place"])
         kind = lf.death_kind(p)                                      # "record" (a date, a place, a register line), "flag" (the bare word deceased) or None
         if kind:
-            out.append("1 BURI" if df["event"] == "burial" else "1 DEAT")
-            if df["year"]: out.append("2 DATE %s" % gdate(df["year"]))
-            if df["place"] and df["event"] != "burial": out.append("2 PLAC %s" % df["place"])   # a burial place is not a death place
+            out.append("1 BURI" if df["buried"] else "1 DEAT")
+            if df["year"]: out.append("2 DATE %s" % gdate(df["year"], df["approx"]))
+            if df["place"]: out.append("2 PLAC %s" % df["place"])                      # read_died: never a burial place or a grave
         if i in fam_of: out.append("1 FAMC %s" % fam_of[i])
         for fx in spouse_fams.get(i, []): out.append("1 FAMS %s" % fx)
     for (h, w), fr in famrec.items():
@@ -296,24 +376,24 @@ def build(a):
     # that `check:corrections` holds current, so the number is the one a reader sees on /corrections/ and on the person's page. A correction naming two people counts for each.
     # Only the people the converter drew are here, so never a living or held-out person; a person with none gets no field.
     cx_by_slug = collections.Counter(sl for sls in jl(os.path.join(DATA, "corrections-who.json"))["who"].values() for sl in sls)
-    est_b = est_d = relpl = 0
+    est_b = est_d = after = relpl = 0
     for p in t["people"]:
         i = byid[p["id"]]; bf, df = fields[i]
         p["line"] = top.index(people[i]["l"]) if people[i]["l"] in top else 7
         p["page"] = "/people/%s/" % pages[i] if pages[i] else None
         if p["page"] is None: p.pop("page")
-        # a year the archive's own field qualifies (c., bef., aft., bapt.) is an estimate, drawn as "c. 1788"
+        # `bye` / `dya` are the converter's, from the GEDCOM dates write_ged gave it; `dp`, `dpu` and `dpt` are the converter's and are not touched here
         # FULL DATES (bd, dd), for DEAD people only: this loop only sees the people the converter drew (--living omit, and its 110-year floor), so a living person never gets one.
         # The value is the date as the person page prints it, "23 Mar 1850" (day not padded, English month abbreviation), cut from the front of people.json's own `b` / `d`; the
         # place and the rest of the field are not part of it. A year alone, a year-month, an approximate date ("c. 1850"), a baptism ("bapt. 4 Jul 1810") or a burial gets no field:
-        # `by` / `dy` and the `bye` / `dye` flags already carry those.
+        # `by` / `dy` and the `bye` / `dya` / `dye` flags already carry those. A date the record doubts ("22 Oct 1859, or 1857") or a death year it cannot settle gets none.
         cx = cx_by_slug.get((p.get("page") or "").strip("/").split("/")[-1], 0)
         if cx: p["cx"] = cx
         mb = FULLDATE.match(str(people[i].get("b") or "")); md = FULLDATE.match(str(people[i].get("d") or ""))
-        if mb: p["bd"] = mb.group(1)
-        if md: p["dd"] = md.group(1)
-        if re.match(r"(c\.|bef\.|aft\.|bapt\.)", bf["year"]) and not p["bye"]: p["bye"] = True; est_b += 1
-        if re.match(r"(c\.|bef\.|aft\.|bapt\.)", df["year"]) and not p["dye"]: p["dye"] = True; est_d += 1
+        if mb and not bf["doubted"]: p["bd"] = mb.group(1)
+        if md and not (df["approx"] or df["after"]): p["dd"] = md.group(1)
+        if df["after"]: p["dye"] = True; p.pop("dya", None); after += 1            # «after 1951»: no year of death is recorded
+        est_b += bool(bf["approx"]); est_d += bool(df["approx"])
         # the place of a person with no resolvable birth place of their own was taken from a relative: the page marks it with *
         own = bf["place"] if okp(bf["place"]) else None
         if not own: p["bpe"] = True; relpl += 1
@@ -322,13 +402,12 @@ def build(a):
             if p.get("father"): p["fg"] = g[0]
             if p.get("mother"): p["mg"] = g[1]
     conflicts = drop_conflicts(t, tree, people, byid)
-    keep_death_place(t, people, fields, byid)
     rep_path = os.path.splitext(tree)[0] + ".report.json"; rep = jl(rep_path)
     drawn = {p["id"] for p in t["people"]}
     t["undrawn"] = undrawn_list(people, fields, pid, pages, M, drawn, pm_, okp, rep, cx_by_slug)
     json.dump(t, io.open(tree, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     rep["adapter"] = {"people_in_archive": len(people), "living_withheld": len(M["living"]), "held_out": len(M["held"]),
-                      "birth_year_qualified_by_the_archive": est_b, "death_year_qualified_by_the_archive": est_d,
+                      "birth_year_qualified_by_the_archive": est_b, "death_year_qualified_by_the_archive": est_d, "death_year_only_a_year_survived_to": after,
                       "drawn_at_a_relatives_birth_place": relpl, "second_parentage_not_drawn": M["second_parentage"],
                       "sex_unknown_drawn": sum(1 for p in t["people"] if p["sex"] == "u"),
                       "sex_by_source_drawn": dict(collections.Counter(M["sexsrc"].get(byid[p["id"]], "none") for p in t["people"] if p["sex"] != "u")),
@@ -358,14 +437,6 @@ def drop_conflicts(t, tree, people, byid):
     if t.get("focus") in bad: t["focus"] = t["people"][0]["id"]
     print("conflicts: %d people whose death is before their birth, or over 110 years after it, are not drawn" % len(bad))
     return conf
-
-def keep_death_place(t, people, fields, byid):
-    """The converter takes a later residence as the place of death. A death place the record states and the place map resolves is the place of death."""
-    pm = jl(os.path.join(OUT, "place_map.json")); n = 0
-    for p in t["people"]:
-        df = fields[byid[p["id"]]][1]; r = pm.get(df["place"] or "") if df["event"] != "burial" else None
-        if r and r.get("lat") is not None and r.get("name") and r["name"] != p["dp"]: p["dp"] = r["name"]; n += 1
-    print("death places: %d put back to the recorded place of death" % n)
 
 def ged_links(path):
     """father, mother, spouses and children of every person in the GEDCOM this build wrote (the same households and marriages the drawn people come from)."""
@@ -398,7 +469,8 @@ def ged_links(path):
 
 def undrawn_list(people, fields, pid, pages, M, drawn, pm, okp, rep, cx_by_slug=None):
     """EVERY published person the converter did not draw, each with why and with the details the Record Atlas Tree Canvas needs to draw them as an unplaced card: given, sur, sex,
-    by / dy, bd / dd, cx, and father / mother / spouse / kids (tree ids, only of people who are themselves in this file, drawn or listed here). `why` is "year" or "place" for a person
+    by / dy (with bye / dya / dye, as for a drawn person), bd / dd, cx, and father / mother / spouse / kids (tree ids, only of people who are themselves in this file, drawn or listed
+    here). `b` is a BIRTH year and `place` a BIRTH place only: the Canvas draws `place` as where they were born, and the list prints `b` after «b.». `why` is "year" or "place" for a person
     with a recorded death the maps could not place, and "death" for a person with no death recorded (older than the living line, so not living by the estate rule: the 80-year rule
     puts anyone born in the last 80 years with no death into the living list, which is never listed here). A living or held-out person is never listed: they are not in `fields`."""
     out = []; ent = {}
@@ -407,17 +479,19 @@ def undrawn_list(people, fields, pid, pages, M, drawn, pm, okp, rep, cx_by_slug=
     for i, (bf, df) in fields.items():
         if pid(i) in drawn: continue
         recorded = bool(lf.death_kind(people[i]))
-        yr = re.search(r"\d{4}", bf["year"] or df["year"] or "")
         why = ("year" if not bf["year"] else "place") if recorded else "death"
-        e = {"id": pid(i), "name": people[i]["n"], "href": "/people/%s/" % pages[i] if pages[i] else None, "b": int(yr.group(0)) if yr else None,
-             "place": bf["place"] or df["place"] or None, "why": why}
-        g, sur = split_name(people[i]["n"]); e["given"] = g; e["sur"] = sur; e["sex"] = sexm.get(M["sex"].get(i), "u")
         by = re.search(r"\d{4}", bf["year"] or ""); dy = re.search(r"\d{4}", df["year"] or "")
+        e = {"id": pid(i), "name": people[i]["n"], "href": "/people/%s/" % pages[i] if pages[i] else None, "b": int(by.group(0)) if by else None,
+             "place": bf["place"] or None, "why": why}
+        g, sur = split_name(people[i]["n"]); e["given"] = g; e["sur"] = sur; e["sex"] = sexm.get(M["sex"].get(i), "u")
         if by: e["by"] = int(by.group(0))
         if dy: e["dy"] = int(dy.group(0))
+        if by and bf["approx"]: e["bye"] = True
+        if dy and df["approx"]: e["dya"] = True
+        if dy and df["after"]: e["dye"] = True
         mb = FULLDATE.match(str(people[i].get("b") or "")); md = FULLDATE.match(str(people[i].get("d") or ""))
-        if mb: e["bd"] = mb.group(1)
-        if md: e["dd"] = md.group(1)
+        if mb and not bf["doubted"]: e["bd"] = mb.group(1)
+        if md and not (df["approx"] or df["after"]): e["dd"] = md.group(1)
         if pages[i]:
             e["slug"] = pages[i]; e["page"] = "/people/%s/" % pages[i]
             if cx_by_slug and cx_by_slug.get(pages[i]): e["cx"] = cx_by_slug[pages[i]]
