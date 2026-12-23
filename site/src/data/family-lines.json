@@ -48,7 +48,7 @@
      "atPlace": "Zevenfontein",
      "atYear": "1884",
      "living": false,
-     "title": "On our direct line, generation 3. Born in the district of Graaff-Reinet by his death notice; a farmer at Zevenfontein who owned his clothes; he shares his father's person page, so this card has no link of its own",
+     "person": "petrus-jacobus-booysen-of-1812",
      "spousePerson": "johanna-catharina-mountjoy"
     },
     {
@@ -102,6 +102,24 @@
      "storyHref": "/story/#pj1788"
     },
     {
+     "ourSlug": "petrus-jacobus-booysen-of-1812",
+     "ourGeneration": 3,
+     "theirSlug": "petrus-jacobus-booysen",
+     "theirName": "Petrus Jacobus Booysen",
+     "relation": "son of",
+     "grade": "inf",
+     "storyHref": "/story/#pj1812"
+    },
+    {
+     "ourSlug": "willem-hermanus-william-henry-booyzen",
+     "ourGeneration": 4,
+     "theirSlug": "petrus-jacobus-booysen-of-1812",
+     "theirName": "Petrus Jacobus Booysen of 1812",
+     "relation": "son of",
+     "grade": "doc",
+     "storyHref": "/story/#wh"
+    },
+    {
      "ourSlug": "george-downing-mountjoy-booyzen",
      "ourGeneration": 5,
      "theirSlug": "willem-hermanus-william-henry-booyzen",
@@ -129,7 +147,7 @@
    "statusNote": "earliest man born “Europe” c. 1782, parents not known",
    "span": [
     1782,
-    1961
+    1963
    ],
    "cards": [
     {
@@ -150,11 +168,12 @@
      "years": "1819–1863",
      "origin": "Graaff-Reinet",
      "originGrade": "doc",
-     "spouse": "Petrus Jacobus Booysen",
+     "spouse": "Petrus Jacobus Booysen of 1812",
      "spouseOrigin": "of district Graaff-Reinet",
      "atPlace": "Zevenfontein, Brak River",
      "atYear": "1863",
      "living": false,
+     "spousePerson": "petrus-jacobus-booysen-of-1812",
      "person": "johanna-catharina-mountjoy"
     }
    ],
@@ -167,6 +186,17 @@
      "relation": "daughter of",
      "grade": "doc",
      "storyHref": "/story/#pj1812"
+    },
+    {
+     "ourSlug": "petrus-jacobus-booysen-of-1812",
+     "ourGeneration": 3,
+     "theirSlug": "johanna-catharina-mountjoy",
+     "theirName": "Johanna Catharina Mountjoy",
+     "theirOrigin": "of Graaff-Reinet",
+     "relation": "married",
+     "grade": "doc",
+     "storyHref": "/story/#pj1812",
+     "note": "Married at Cradock 4 November 1838."
     },
     {
      "ourSlug": "willem-hermanus-william-henry-booyzen",
@@ -372,6 +402,16 @@
    ],
    "connections": [
     {
+     "ourSlug": "petrus-jacobus-booysen-of-1812",
+     "ourGeneration": 3,
+     "theirSlug": "johanna-margaritha-pretorius",
+     "theirName": "Johanna Margaritha Pretorius",
+     "relation": "married",
+     "grade": "doc",
+     "storyHref": "/story/#pj1812",
+     "note": "The second marriage, unnamed on his own 1884 death notice and finally named by a christening: the 1870 Doop Register enters the parents as “Petrus Jacobus Booyzen en Johanna Margaritha Pretorius”."
+    },
+    {
      "ourSlug": "george-downing-mountjoy-booyzen",
      "ourGeneration": 5,
      "theirSlug": "anna-johanna-maria-pretorius",
@@ -473,6 +513,15 @@
      "grade": "doc",
      "storyHref": "/story/#pj1788",
      "note": "A second marriage, and a second van der Merwe."
+    },
+    {
+     "ourSlug": "petrus-jacobus-booysen-of-1812",
+     "ourGeneration": 3,
+     "theirSlug": "anna-maria-van-der-merwe",
+     "theirName": "Anna Maria van der Merwe",
+     "relation": "son of",
+     "grade": "inf",
+     "storyHref": "/story/#pj1812"
     }
    ]
   },
@@ -623,7 +672,7 @@
     }
    ],
    "notConnected": {
-    "why": "No one on the story's ribbon, or married to one of them, is the child, parent, spouse or sibling of a Lowies. The nearest the archive's households and chart bring the family to the line: Charles Petrus Barend Lowies married Johanna Elena Stols, who married David Schalk Booysen, the son of Petrus Jacobus Booysen (our line, generation 3)."
+    "why": "No one on the story's ribbon, or married to one of them, is the child, parent, spouse or sibling of a Lowies. The nearest the archive's households and chart bring the family to the line: Charles Petrus Barend Lowies married Johanna Elena Stols, who married David Schalk Booysen, the son of Petrus Jacobus Booysen of 1812 (our line, generation 3)."
    }
   },
   {

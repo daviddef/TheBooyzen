@@ -96,9 +96,10 @@
     "atYear": "1884",
     "living": false,
     "chapter": "pj1812",
+    "person": "petrus-jacobus-booysen-of-1812",
     "spousePerson": "johanna-catharina-mountjoy",
     "spouseDirect": true,
-    "title": "Born in the district of Graaff-Reinet by his death notice; a farmer at Zevenfontein who owned his clothes; he shares his father's person page, so this card has no link of its own"
+    "title": "Born in the district of Graaff-Reinet by his death notice; a farmer at Zevenfontein who owned his clothes"
    },
    {
     "name": "Willem Hermanus Booyzen",
@@ -530,7 +531,7 @@
         "name": "Petrus Jacobus",
         "years": "1812–1884",
         "grade": "inf",
-        "person": "petrus-jacobus-booysen"
+        "person": "petrus-jacobus-booysen-of-1812"
        },
        {
         "id": "a-hs",
@@ -587,7 +588,7 @@
     {
      "id": "b-1",
      "grade": "doc",
-     "text": "On 25 July 1863 a death notice was filed for a farmer's wife, [Johanna Catharina Montjoy](person:johanna-catharina-mountjoy), who had died on 19 May at Zevenfontein, on the Brak River. The form asked her age in years. Whoever answered wrote «44 years & 19 days», which puts her birth on 30 April 1819, at Graaff-Reinet. Her husband, [Petrus Jacobus Booysen](person:petrus-jacobus-booysen), signed it.",
+     "text": "On 25 July 1863 a death notice was filed for a farmer's wife, [Johanna Catharina Montjoy](person:johanna-catharina-mountjoy), who had died on 19 May at Zevenfontein, on the Brak River. The form asked her age in years. Whoever answered wrote «44 years & 19 days», which puts her birth on 30 April 1819, at Graaff-Reinet. Her husband, [Petrus Jacobus Booysen](person:petrus-jacobus-booysen-of-1812), signed it.",
      "evidence": [
       {
        "href": "/documents/#death-notice-adds-1863",
@@ -739,7 +740,7 @@
         "name": "Petrus Jacobus Booysen",
         "years": "1812–1884, farmer",
         "grade": "doc",
-        "person": "petrus-jacobus-booysen"
+        "person": "petrus-jacobus-booysen-of-1812"
        },
        {
         "id": "b-jcm",
@@ -1063,7 +1064,7 @@
         "name": "Petrus Jacobus",
         "years": "† 1884",
         "grade": "doc",
-        "person": "petrus-jacobus-booysen"
+        "person": "petrus-jacobus-booysen-of-1812"
        }
       ]
      },

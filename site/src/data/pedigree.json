@@ -24,7 +24,7 @@
     "d": "1905",
     "s": "doc",
     "f": {
-     "n": "Petrus Jacobus Booysen",
+     "n": "Petrus Jacobus Booysen of 1812",
      "b": "1812",
      "d": "1884",
      "s": "doc",
@@ -179,7 +179,7 @@
       {
        "n": "George Mountjoy",
        "via": "doc",
-       "amb": true,
+       "b": "11 Jun 1823",
        "kids": [
         {
          "n": "Anna Catharina Mountjoy",
@@ -240,43 +240,9 @@
       "b": "15 May 1844"
      },
      {
-      "n": "Petrus Jacobus Booysen",
+      "n": "Petrus Jacobus Booysen of 1839",
       "via": "doc",
-      "amb": true,
-      "kids": [
-       {
-        "n": "David Schalk Booijsen",
-        "via": "doc",
-        "b": "12 Dec 1806"
-       },
-       {
-        "n": "Magdalena Johanna Booijsen",
-        "via": "doc"
-       },
-       {
-        "n": "Petrus Jacobus Booysen",
-        "via": "line",
-        "amb": true
-       },
-       {
-        "n": "Anna Eliezabet Booijsen",
-        "via": "doc"
-       },
-       {
-        "n": "Jan Gerthardus Lodewikus Booijsen",
-        "via": "doc",
-        "b": "1818",
-        "d": "25 May 1885"
-       },
-       {
-        "n": "Eliezabet Cornelia Booijsen",
-        "via": "doc"
-       },
-       {
-        "n": "Anna Maria Booijsen",
-        "via": "doc"
-       }
-      ]
+      "b": "10 Sep 1839"
      },
      {
       "n": "Anna Catharina Booysen",

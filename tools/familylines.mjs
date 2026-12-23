@@ -30,8 +30,7 @@ relationship is a household in kin.js with the `via` it is known by. Nothing is 
   ours who is not of the family, a brother or sister of the name. The grade is the household's `via` (line and doc:
   documented; inf: inferred; tree: the family's tree); for a child on the line, where a chapter's tree in the story
   draws the same parent and child, the weaker of that and the story's own grade. A marriage between two of ours is
-  drawn once, on the page of the family the partner came from. A person who shares a page with a namesake (the two
-  Petrus Jacobus Booysens, father and son) is not a party: the page would say the other man.
+  drawn once, on the page of the family the partner came from. A person who shares a page with a namesake is not a party: the page would say the other man.
 
   A FAMILY OUR LINE DOES NOT MEET (no block of the kit's relations reaches it) gets the kit's "not connected" block,
   and its reason is computed: the shortest run of households and chart boxes from a person of the name to one of

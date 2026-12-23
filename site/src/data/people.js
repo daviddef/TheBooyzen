@@ -178,7 +178,7 @@ export const people = [
  tree:"her parents — and a printed genealogy gives her different ones",
  p:[["The 1806 baptism","/documents/#anna-maria-1806"],["The Line","/direct-line/"],["The Women","/women/"],["Disputed","/disputed/"]]},
 
-{n:"Petrus Jacobus Booysen", v:"Booyzen (1851 register), Booÿse, Bovysen", b:"10 May 1812, Graaff-Reinet", d:"1884 (probate)", l:"Booyzen", g:5, s:"doc",
+{n:"Petrus Jacobus Booysen of 1812", v:"Booyzen (1851 register), Booÿse, Bovysen", b:"10 May 1812, Graaff-Reinet", d:"1884 (probate)", l:"Booyzen", g:5, s:"doc",
  r:"Farmer at Zevenfontein, Brak River. Signed his wife's 1863 death notice. Died fifteen years before the war.",
  p:[["The Line","/direct-line/"],["The Documents","/documents/"],["The Name","/name/"]]},
 {n:"Johanna Catharina Mountjoy", v:"Montjoy, Montjoÿ", b:"30 Apr 1819, Graaff-Reinet", d:"19 May 1863, Zevenfontein, Brak River", l:"Mountjoy", s:"doc",
@@ -207,7 +207,7 @@ export const people = [
  p:[["The Line","/direct-line/"],["Johannesburg","/johannesburg/"]]},
 
 // ───────────────── children of Petrus Jacobus & Johanna Catharina ─────────────────
-{n:"Petrus Jacobus Booysen", b:"10 Sep 1839", d:"—", l:"Booyzen", s:"doc", r:"Third child. Baptised Graaff-Reinet.", p:[["The Documents","/documents/"]]},
+{n:"Petrus Jacobus Booysen of 1839", b:"10 Sep 1839", d:"—", l:"Booyzen", s:"doc", r:"Third child. Baptised Graaff-Reinet.", p:[["The Documents","/documents/"]]},
 {n:"Anna Catharina Booysen", b:"21 Sep 1842", d:"bef. 1863", l:"Booyzen", s:"doc",
  r:"Baptised Graaff-Reinet, and absent from her mother's 1863 death notice — she died first.",
  p:[["The Documents","/documents/"]]},
@@ -650,7 +650,7 @@ export const people = [
 {n:"Hendrik Stefanus Palm", b:"—", d:"—", l:"Mountjoy", s:"inf",
  r:"Married the second Carolina Isabella Margaretha Aletta. FROM THE INDEX.", p:[["The Register","/register/"]]},
 
-{n:"George Mountjoy", b:"1889", d:"1963", l:"Mountjoy", s:"doc",
+{n:"George Mountjoy of 1889", b:"1889", d:"1963", l:"Mountjoy", s:"doc",
  r:"The child baptised at Barkly Oost on 6 Oct 1889 — second cousin to the Booyzen daughter baptised in the same register three weeks earlier.",
  p:[["The Documents","/documents/"],["The Cousin Marriage","/cousins/"]]},
 {n:"Willem Hermanus Pieterzen", b:"—", d:"—", l:"Mountjoy", s:"doc",
