@@ -85,6 +85,7 @@ GENERATED = {
     "family-lines.json",       # tools/familylines.mjs, from people.json, kin.js, pedigree.json, story.json and direct-line.json
     "era-places.json",         # tools/build_era.py, from data/era-ground.tsv and data/era-towns.tsv: place strings and a region id, no names
     "era-snapshot.json",       # tools/build_era.py --snapshot, from the Record Atlas's context.json: region eras and regime labels, no names
+    "atlas-events.json",       # the kit's build_atlas_events.py, from the Record Atlas's mass-death-events.json filtered to the places in atlas-data.json: event ids and years, no names
     "gallery.json",            # tools/gallery.py, read out of the built HTML
     "lines.json",              # tools/lines.py, from lines-meta.json, dossiers.json, living.json, trees.json and register.json
     "living.json",             # tools/livingflags.py (holds living names on purpose: it IS the feed's source)
