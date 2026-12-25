@@ -38,7 +38,13 @@ import PersonChart from "@daviddef/archive-kit/components/PersonChart.astro";
 import PersonSection from "@daviddef/archive-kit/components/PersonSection.astro";
 import PersonStory from "@daviddef/archive-kit/components/PersonStory.astro";
 import PersonRootsViews from "@daviddef/archive-kit/components/PersonRootsViews.astro";
-import { ledeOf, chaptersOf, familyOf, ancestryOf, famNode, storyOf, hasStory, GRADE_SAY } from "@daviddef/archive-kit/lib/personstory.js";
+import { ledeOf, chaptersOf, familyOf, ancestryOf, famNode, storyOf, hasStory, eventsAroundStops, GRADE_SAY } from "@daviddef/archive-kit/lib/personstory.js";
+import PersonWorldAround from "@daviddef/archive-kit/components/PersonWorldAround.astro";
+import Snapshot from "@daviddef/archive-kit/components/Snapshot.astro";
+import atlasSlice from "../../../../data/tree-page/atlas-data.json";
+import atlasEvents from "../../data/atlas-events.json";
+import snapshots from "../../data/snapshots.json";
+import { whereabouts } from "../../lib/whereabouts.js";
 import { storyTree, canonDate, yearIn, diedSaid, idOf } from "../../lib/storytree.js";
 import rootsLinks from "../../../public/roots-links.json";
 import OthersOfThisName from "../../components/OthersOfThisName.astro";
@@ -248,6 +254,17 @@ if (!LV) {
   STORY = storyOf(chaptersOf(p.r, LEDE), FAM, [], { b: canonDate(p.b), d: canonDate(p.d) }, THREADS, { metaRx: /(?!)/ });
   STORYMODE = hasStory(STORY);
 }
+/* WHAT WAS HAPPENING AROUND THEM (the standard's section 7; kit eventsAroundStops): the Record Atlas's dated mass-death events at a place this
+   person's own record dates them at, in the years between. lib/whereabouts.js says which places count and why; the events are
+   site/src/data/atlas-events.json (kit tools/build_atlas_events.py). Never computed for a living person. */
+const WORLD = (() => {
+  if (LV) return [];
+  const w = whereabouts(p, marrOf(selves[0]), atlasSlice);
+  return w ? eventsAroundStops(w.stops, w.born, w.end, atlasSlice, atlasEvents) : [];
+})();
+/* THE REGISTER PAGES THEMSELVES (the standard's section 5): the snapshots snapshots.json ties to this person's page (bySlug). tools/snapshot_rows.py
+   leaves `slugs` blank where no data ties a picture to a person, so a page shows one only when somebody has made that link on the evidence. */
+const SNAPS = LV ? [] : ((snapshots.bySlug || {})[p.slug] || []).map((id) => snapshots.rows.find((s) => s.id === id)).filter(Boolean);
 ---
 {LV ? (
 <Base title={p.n} dek={metaDek} ownHeader living>
@@ -263,6 +280,8 @@ if (!LV) {
               directLine={directLine} storyHref={u("/story/")} stubNote="a document" emptyText={mainNotes.emptyText || null} lede={LEDE}>
 
     {STORYMODE && <Fragment slot="story"><PersonStory stages={STORY} md={mdCard} gradeSay={GRADE_SAY} u={u} /></Fragment>}
+    {SNAPS.length > 0 && <Fragment slot="media">{SNAPS.map((s) => <Snapshot s={s} compact u={u} />)}</Fragment>}
+    {WORLD.length > 0 && <Fragment slot="world"><PersonWorldAround events={WORLD} name={p.n.split(" ")[0]} /></Fragment>}
 
     <Fragment slot="chart-notes">
       {mainNotes.warns.map((w) => <p class="warn cap">{w}</p>)}
