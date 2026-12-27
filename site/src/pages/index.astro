@@ -129,7 +129,7 @@ const spineRows = LINE.line.map(([g, n, b, d, m, note, note2]) => {
 });
 
 /* The four pictures under the doors (Kit HomeViews, 27 December 2026).
-   COMPASS: the moves the story's own maps draw (story.json maps[].legs), each with the years the story gives it and its own grade, in the order each begins. A leg or a place
+   COMPASS: the moves the story's own maps draw (story.json maps[].legs), each with the years the story gives it and its own grade. A leg or a place
    marked living (the move to Australia) is left out: nobody living is placed or dated here.
    PLAN: the open questions. Their `state` is a priority set by hand (see questions.json stateNote): Blocking is blocked, High / Medium / Low are open,
    Answered and Closed are shut and are not offered. Where a heading carries its answer after a dash ("Is there a ...? - NO. BUT ..."), only the
@@ -137,8 +137,7 @@ const spineRows = LINE.line.map(([g, n, b, d, m, note, note2]) => {
 const storyPlaces = new Map(storyData.maps.flatMap((m) => m.places.map((p) => [`${m.id}:${p.id}`, p])));
 const storyLegs = storyData.maps.flatMap((m) => m.legs.map((L) => ({ m, L, a: storyPlaces.get(`${m.id}:${L.from}`), b: storyPlaces.get(`${m.id}:${L.to}`) })))
   .filter(({ L, a, b }) => !L.living && a && b && !a.living && !b.living && !a.country && !b.country);
-const firstYear = (L) => Math.min(...(String(L.years).match(/\b\d{4}\b/g) || [9999]).map(Number));
-const moveLegs = storyLegs.slice().sort((x, y) => firstYear(x.L) - firstYear(y.L)).map(({ L, a, b }) => ({
+const moveLegs = storyLegs.map(({ L, a, b }) => ({
   from: { name: a.name, lat: a.lat, lon: a.lon }, to: { name: b.name, lat: b.lat, lon: b.lon },
   when: L.years, grade: L.grade === "inf" || L.grade === "lore" ? L.grade : "doc",
 }));
