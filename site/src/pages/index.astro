@@ -5,6 +5,12 @@ import Numbers from "@daviddef/archive-kit/components/Numbers.astro";
 import PlaceSpark from "@daviddef/archive-kit/components/PlaceSpark.astro";
 import MarriageChart from "@daviddef/archive-kit/components/MarriageChart.astro";
 import Descent from "@daviddef/archive-kit/components/Descent.astro";
+import HomeViews from "@daviddef/archive-kit/components/HomeViews.astro";
+import storyData from "../data/story.json";
+import questionsData from "../data/questions.json";
+/* The people file the /roots/ viewer is built from (scripts/build-tree-page.py): the three rows in it marked living are not drawn as stars,
+   the rest are dead, and HomeViews stops the build if a star could be a living person. It draws one star per person, with no name. */
+import treeFile from "../../../data/tree-page/tree.json";
 import { resolve as kinResolve, treeFor as kinTreeFor, dates as kinDates } from "../lib/kin.js";
 import LINE from "../data/line.json";
 import { chartGroups } from "../lib/marriedin.js";
@@ -121,6 +127,25 @@ const spineRows = LINE.line.map(([g, n, b, d, m, note, note2]) => {
     weak: g === "7",
   };
 });
+
+/* The four pictures under the doors (Kit HomeViews, 27 December 2026).
+   COMPASS: the moves the story's own maps draw (story.json maps[].legs), each with the years the story gives it and its own grade, in the order each begins. A leg or a place
+   marked living (the move to Australia) is left out: nobody living is placed or dated here.
+   PLAN: the open questions. Their `state` is a priority set by hand (see questions.json stateNote): Blocking is blocked, High / Medium / Low are open,
+   Answered and Closed are shut and are not offered. Where a heading carries its answer after a dash ("Is there a ...? - NO. BUT ..."), only the
+   question itself is used. */
+const storyPlaces = new Map(storyData.maps.flatMap((m) => m.places.map((p) => [`${m.id}:${p.id}`, p])));
+const storyLegs = storyData.maps.flatMap((m) => m.legs.map((L) => ({ m, L, a: storyPlaces.get(`${m.id}:${L.from}`), b: storyPlaces.get(`${m.id}:${L.to}`) })))
+  .filter(({ L, a, b }) => !L.living && a && b && !a.living && !b.living && !a.country && !b.country);
+const firstYear = (L) => Math.min(...(String(L.years).match(/\b\d{4}\b/g) || [9999]).map(Number));
+const moveLegs = storyLegs.slice().sort((x, y) => firstYear(x.L) - firstYear(y.L)).map(({ L, a, b }) => ({
+  from: { name: a.name, lat: a.lat, lon: a.lon }, to: { name: b.name, lat: b.lat, lon: b.lon },
+  when: L.years, grade: L.grade === "inf" || L.grade === "lore" ? L.grade : "doc",
+}));
+const questionStatus = { Blocking: "blocked", High: "open", Medium: "open", Low: "open" };
+const planQuestions = questionsData.rows
+  .filter((r) => questionStatus[r.state])
+  .map((r) => ({ q: (String(r.q).match(/^(.+?\?)\s+\u2014\s/) || [, r.q])[1], status: questionStatus[r.state] }));
 ---
 <Base title="The Booyzen Archive"
       eyebrow="Graaff-Reinet · Cradock · Barkly East · Bloemfontein · Johannesburg · Brisbane"
@@ -172,6 +197,9 @@ const spineRows = LINE.line.map(([g, n, b, d, m, note, note2]) => {
     { href: u("/rebels/"), name: "Read the testimony", blurb: "A farm burned, a man shot, women and children in a camp, and a train to Johannesburg with nothing but a pumpkin. Seven claims, tested one at a time.", cta: "The rebels →" },
     { href: u("/documents/"), name: "Read the documents", blurb: "Civil records, church registers and Master's Office files the family tree had carried for years without anyone transcribing them. They corrected several dates, killed one legend, and caught the surname changing.", cta: "The documents →" },
   ]} />
+
+  <HomeViews archive="booyzen" legs={moveLegs} tree={treeFile} rows={spineRows} questions={planQuestions}
+             planHref={u("/open-questions/")} planLabel="Open the questions" u={u} />
 </section>
 
 <section class="blk">
