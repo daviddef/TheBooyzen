@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check every internal link resolves to a built page, every local img exists,
 and every built page is reachable from another page."""
-import os, re, sys, collections
+import json, os, re, sys, collections
 
 # ARCHIVE_OUT lets a session build somewhere of its own, because more than one
 # session can build this repo at once and astro empties its outDir on the way in.
@@ -43,6 +43,15 @@ for r, _, fs in os.walk(DIST):
 # never match, and an escaped &lt;a href=...&gt; is text and not a tag.
 HREF = re.compile(r'<[a-zA-Z][^<>]*?(?:href|src)="([^"]+)"[^<>]*>')
 bad_links, bad_assets = [], []
+
+# WHAT'S NEW KEEPS ITS OLDER DAYS IN FILES (Kit What's new v3, olderDaysRoute). A calendar square or a #d2026-.. link on /whats-new/ points at a day the page
+# fetches when asked, so the id is in /whats-new-older/<day>.json (the same fragment the page draws), not in the page's own HTML. Those ids count as on /whats-new/.
+OLDER_IDS = set()
+_older = os.path.join(DIST, "whats-new-older")
+if os.path.isdir(_older):
+    for _f in sorted(os.listdir(_older)):
+        if _f.endswith(".json"):
+            OLDER_IDS |= set(re.findall(r'id="([^"]+)"', json.load(open(os.path.join(_older, _f), encoding="utf-8")).get("html", "")))
 linked_from = collections.defaultdict(set)
 
 for r, _, fs in os.walk(DIST):
@@ -53,6 +62,7 @@ for r, _, fs in os.walk(DIST):
         here = "/" + (d + "/" if d else "")
         html = open(os.path.join(r, f), encoding="utf-8").read()
         ids = set(re.findall(r'id="([^"]+)"', html))
+        if here == "/whats-new/": ids |= OLDER_IDS
         for h in HREF.findall(html):
             if h.startswith(("http://", "https://", "mailto:", "data:", "//")): continue
             if "' +" in h or "${" in h or "+ base" in h: continue   # JS template, not a link

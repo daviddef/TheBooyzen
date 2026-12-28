@@ -194,6 +194,8 @@ def main():
         "living": [{"slug": slug(people[i]["n"]), "n": people[i]["n"], "w": people[i].get("w", "")}
                    for i in living],
         "heldOut": sorted(held_slugs),
+        # the living line (1946 in 2026), the rule's own: What's new's guard drops a was / now chip with a year on or after it (site/src/lib/pulse-living.js)
+        "cutoffYear": lr.cutoff_year(),
     }
     json.dump(out, open(os.path.join(DATA, "living.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
