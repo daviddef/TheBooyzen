@@ -45,13 +45,10 @@ HREF = re.compile(r'<[a-zA-Z][^<>]*?(?:href|src)="([^"]+)"[^<>]*>')
 bad_links, bad_assets = [], []
 
 # WHAT'S NEW KEEPS ITS OLDER DAYS IN FILES (Kit What's new v3, olderDaysRoute). A calendar square or a #d2026-.. link on /whats-new/ points at a day the page
-# fetches when asked, so the id is in /whats-new-older/<day>.json (the same fragment the page draws), not in the page's own HTML. Those ids count as on /whats-new/.
-OLDER_IDS = set()
-_older = os.path.join(DIST, "whats-new-older")
-if os.path.isdir(_older):
-    for _f in sorted(os.listdir(_older)):
-        if _f.endswith(".json"):
-            OLDER_IDS |= set(re.findall(r'id="([^"]+)"', json.load(open(os.path.join(_older, _f), encoding="utf-8")).get("html", "")))
+# fetches when asked, so the id is in /whats-new-older/<day>.json (the same fragment the page draws), not in the page's own HTML. The Kit's wnolder reads the
+# page's own #wn-data block for the files it lists, so those ids count as on /whats-new/ (kit/tools/wnolder.py, Kit #67).
+sys.path.insert(0, os.path.join("site", "node_modules", "@daviddef", "archive-kit", "kit", "tools"))
+import wnolder
 linked_from = collections.defaultdict(set)
 
 for r, _, fs in os.walk(DIST):
@@ -62,7 +59,7 @@ for r, _, fs in os.walk(DIST):
         here = "/" + (d + "/" if d else "")
         html = open(os.path.join(r, f), encoding="utf-8").read()
         ids = set(re.findall(r'id="([^"]+)"', html))
-        if here == "/whats-new/": ids |= OLDER_IDS
+        if here == "/whats-new/": ids |= wnolder.older_ids(DIST, html)
         for h in HREF.findall(html):
             if h.startswith(("http://", "https://", "mailto:", "data:", "//")): continue
             if "' +" in h or "${" in h or "+ base" in h: continue   # JS template, not a link
