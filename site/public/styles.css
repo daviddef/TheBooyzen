@@ -1,6 +1,9 @@
 /* Fallbacks sized to the web fonts, so a page does not re-wrap when EB Garamond and Libre Franklin arrive (the size-adjust is the measured width ratio against Georgia and Arial). The ascent, descent and line-gap overrides are the web fonts' own line metrics (EB Garamond 1.007 / 0.298 / 0, Libre Franklin 0.966 / 0.246 / 0, each divided by its size-adjust), so a line is as tall in the fallback as in the font and nothing below it moves when the font arrives; measured on /whats-new/ on 28 December 2026. */
 @font-face{font-family:"EB Garamond Fallback";src:local("Georgia");size-adjust:86.6%;ascent-override:116.3%;descent-override:34.4%;line-gap-override:0%}
 @font-face{font-family:"Libre Franklin Fallback";src:local("Arial");size-adjust:102.9%;ascent-override:93.9%;descent-override:23.9%;line-gap-override:0%}
+@font-face{font-family:"Libre Franklin Fallback";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:500 800;size-adjust:100.5%;ascent-override:96.1%;descent-override:24.5%;line-gap-override:0%}
+@font-face{font-family:"EB Garamond Fallback";src:local("Georgia Bold"),local("Georgia-Bold");font-weight:500 800;size-adjust:79.8%;ascent-override:126.2%;descent-override:37.3%;line-gap-override:0%}
+@font-face{font-family:"EB Garamond Fallback";src:local("Georgia Italic"),local("Georgia-Italic");font-style:italic;font-weight:400;size-adjust:82.9%;ascent-override:121.5%;descent-override:35.9%;line-gap-override:0%}
 :root{
   --ground:#F1EDE3; --panel:#FAF7F0; --panel-2:#E6E0D2;
   --ink:#1F1C15; --ink-2:#544C40; --ink-3:#6A6357;
