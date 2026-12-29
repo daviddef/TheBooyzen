@@ -13,6 +13,8 @@ import people from "../data/people.json";
 import who from "../data/corrections-who.json";
 import dossiers from "../data/dossiers.json";
 import living from "../data/living.json";
+import snapshots from "../data/snapshots.json";
+import { livingGuard } from "./pulse-living.js";
 
 /* WHO A CORRECTION IS ABOUT (`for`, kit/docs/corrections.md): the archive's own pages for the people, read from corrections-who.json, the file tools/correctionswho.py
    derives (a person only when their whole held name appears, less what corrections-who-deny.json refuses) and check:corrections holds current. The key is the one the tool
@@ -32,6 +34,11 @@ export const corrIds = corrIdMap(correctionRows);
 export const pulse = buildPulse({
   searched, corrections: correctionRows, worklist,
   counts: { people: people.people.length },
+  /* the living guard (kit/docs/whats-new.md item 4): the people strip, the chips and the feed never show a person the archive withholds. The list is the archive's own
+     living.json (src/lib/pulse-living.js); tools/check_pulse_living.mjs holds it with a made-up fixture. */
+  living: livingGuard(living),
+  /* the archive's own published snapshot rows: a research row that says `snap: "<id>"` shows the small picture of the crop /snapshots/ already publishes (none says so yet) */
+  snapshots: snapshots.rows,
   /* the Atlas's record of which rows it holds (kit/docs/whats-new-receipts.md); null on any failure and never throws, so a build never fails
      because recordatlas.org is unreachable. "booyzen" is this archive's id in the Atlas. */
   receipts: await loadReceipts("booyzen"),
