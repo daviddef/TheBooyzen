@@ -40,9 +40,13 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 const slug = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
   .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48);
 
-/* every h2 whose parent element is a <section>: { at: index just after "<h2", end: index after the open tag, id, text } */
+const ID = /(?:^|\s)id\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/i;
+
+/* every h2 whose parent element is a <section>: { at: index just after "<h2", id, text }, and the place of the first element
+   that carries each id (so a made-up id is never given to a second element) */
 function findHeadings(html) {
   const out = [];
+  const ids = new Map();
   const stack = [];
   const re = /<!--[\s\S]*?-->|<(\/?)([a-zA-Z][a-zA-Z0-9:-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/g;
   let m;
@@ -54,6 +58,8 @@ function findHeadings(html) {
       for (let i = stack.length - 1; i >= 0; i--) if (stack[i] === name) { stack.length = i; break; }
       continue;
     }
+    const idm0 = m[3].length > 3 ? ID.exec(m[3]) : null;
+    if (idm0) { const v = idm0[1] ?? idm0[2] ?? idm0[3]; if (v && !ids.has(v)) ids.set(v, m.index); }
     if (name === "p" || CLOSES_P.has(name)) { if (stack[stack.length - 1] === "p") stack.pop(); }
     if (name === "li" && stack[stack.length - 1] === "li") stack.pop();
     if ((name === "td" || name === "th") && /^(td|th)$/.test(stack[stack.length - 1] || "")) stack.pop();
@@ -62,7 +68,7 @@ function findHeadings(html) {
       const close = html.indexOf("</h2", re.lastIndex);
       if (close < 0) throw new Unreadable("h2 without end");
       const inner = html.slice(re.lastIndex, close).replace(/<!--[\s\S]*?-->/g, "").replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, "").replace(/<[^>]*>/g, "");
-      const idm = /(?:^|\s)id\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/i.exec(m[3]);
+      const idm = idm0;
       const id = idm ? (idm[1] ?? idm[2] ?? idm[3]) : "";
       if (idm && !id) throw new Unreadable("empty id");
       if (id.includes("&")) throw new Unreadable("id with a character reference");
@@ -77,13 +83,13 @@ function findHeadings(html) {
     }
     stack.push(name);
   }
-  return out;
+  return { hs: out, ids };
 }
 
 export function onThisPage(html) {
   try {
     if (!html || !/<h2[\s>]/i.test(html)) return { body: html, toc: "" };
-    const hs = findHeadings(html);
+    const { hs, ids } = findHeadings(html);
     if (hs.length < 4) return { body: html, toc: "" };
     const seen = new Map();
     const items = [];
@@ -92,7 +98,14 @@ export function onThisPage(html) {
       if (!h.text) continue;
       let id = h.id || slug(h.text) || "s";
       if (seen.has(id)) { seen.set(id, seen.get(id) + 1); id = id + "-" + seen.get(id); } else seen.set(id, 1);
-      if (!h.id) adds.push([h.at, id]);
+      if (!h.id) {
+        /* an element of the page already has this id (usually the <section> the heading opens): a link to it
+           already reaches that element, as it did when the browser gave the heading the same id, and a second
+           element with the id is a fault the checks name. If that element comes after the heading, leave it to the browser script. */
+        const other = ids.get(id);
+        if (other === undefined) adds.push([h.at, id]);
+        else if (other > h.at) throw new Unreadable("id " + id + " is used after its heading");
+      }
       items.push([id, h.text]);
     }
     if (items.length < 4) return { body: html, toc: "" };
