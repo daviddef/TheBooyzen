@@ -10,7 +10,10 @@
 
    onThisPage(html) takes the rendered body of the page (Astro.slots.render("default")) and returns
    { body, toc }: the same html with the missing ids added, and the list's markup ("" when there is
-   no list). If it meets anything it cannot read exactly (an unknown named character reference in a
+   no list). The text of each entry is in data-t and drawn by styles.css (a::before), not written
+   as text: a page's own headings are what a reader's link to a phrase on the page (#:~:text=) and
+   check_row_pages.py look for, and a second copy of every heading at the top would be found first.
+   If it meets anything it cannot read exactly (an unknown named character reference in a
    heading, an id with an ampersand), it returns the html untouched and toc "", and the script in the
    browser builds the list as before. */
 
@@ -96,7 +99,7 @@ export function onThisPage(html) {
     let body = html;
     for (let i = adds.length - 1; i >= 0; i--) body = body.slice(0, adds[i][0]) + ' id="' + esc(adds[i][1]) + '"' + body.slice(adds[i][0]);
     const toc = '<details class="toc"><summary>On this page \u00b7 ' + items.length + " sections</summary><nav>" +
-      items.map(([id, t]) => '<a href="#' + esc(id) + '">' + esc(t) + "</a>").join("") + "</nav></details>";
+      items.map(([id, t]) => '<a href="#' + esc(id) + '" data-t="' + esc(t) + '"></a>').join("") + "</nav></details>";
     return { body, toc };
   } catch (e) {
     if (e instanceof Unreadable) return { body: html, toc: "" };
